@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2a47">
+  <title>Build a Sentence · TOEFL iBT Writing Practice</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230e2a47'/%3E%3Cpath d='M6 11h20M6 16h14M6 21h17' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --ink: #172033;
+  --muted: #526277;
+  --navy: #0e2a47;
+  --blue: #0b63ce;
+  --blue-dark: #084fa6;
+  --line: #d3dde8;
+  --paper: #ffffff;
+  --app: #e7eef5;
+  --blank: #f4f8fb;
+  --ok: #0f6b42;
+  --ok-bg: #e7f6ee;
+  --bad: #9d2430;
+  --bad-bg: #fdecee;
+  --warn-bg: #fff4cc;
+  --focus: #e3a008;
+  --shadow: 0 1px 2px rgba(14, 42, 71, 0.06);
+  font-family: "Liberation Sans", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--app);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+button, input { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 20px;
+  background: var(--navy);
+  color: white;
+}
+
+.brand { display: flex; flex-direction: column; gap: 1px; }
+.brand .section {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+.brand .task { font-size: 18px; font-weight: 700; }
+
+.timer {
+  min-width: 104px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--warn-bg);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.timer.warn { background: #fde2e0; color: var(--bad); }
+.timer.idle { background: transparent; color: white; min-width: 0; font-size: 15px; font-weight: 650; letter-spacing: 0; }
+
+.subbar {
+  position: sticky;
+  top: 64px;
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.progress { margin: 0; font-weight: 650; }
+.progress span { color: var(--muted); font-weight: 500; }
+
+.stage {
+  width: min(920px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 22px 0 28px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 26px 26px 22px;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+h1 { font-size: 28px; color: var(--navy); }
+h2 { font-size: 20px; color: var(--navy); }
+h3 { font-size: 16px; margin-top: 14px; }
+
+.kicker {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead { margin: 10px 0 0; color: var(--muted); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+.stat {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7fafc;
+}
+.stat b { display: block; font-size: 20px; color: var(--navy); }
+.stat span { color: var(--muted); font-size: 14px; }
+
+.prose p { margin: 0 0 10px; }
+.prose p:last-child { margin-bottom: 0; }
+
+.panel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.panel h2 { font-size: 16px; margin-bottom: 8px; }
+
+.sources { margin: 8px 0 0; padding-left: 18px; }
+.sources a { color: var(--blue-dark); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.btn {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: white;
+  font-weight: 700;
+}
+.btn.primary { background: var(--blue); color: white; }
+.btn.primary:hover { background: var(--blue-dark); }
+.btn.ghost { border-color: #b7c5d4; background: white; color: var(--navy); }
+.btn.ghost:hover { background: #f4f8fc; }
+.btn.quiet { background: transparent; color: var(--navy); }
+.btn.large { min-height: 52px; padding: 0 22px; font-size: 18px; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.linkish {
+  border: 0;
+  background: transparent;
+  color: var(--blue-dark);
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.task-title { font-size: 22px; margin-bottom: 16px; }
+
+.exchange { display: flex; flex-direction: column; gap: 16px; }
+.turn {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.who {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: white;
+  font-weight: 700;
+}
+.turn.reply .who { background: var(--blue); }
+.prompt-line { margin: 8px 0 0; font-size: 1.125rem; }
+
+.sentence {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.fixed { white-space: pre-wrap; }
+.blank, .fixed {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 5px 2px;
+}
+.blank {
+  min-height: 48px;
+  min-width: 76px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1.5px dashed #8aa0b8;
+  background: var(--blank);
+  text-align: left;
+  line-height: 1.3;
+}
+.blank.filled {
+  border-style: solid;
+  border-color: #7eaae4;
+  background: #e8f2fc;
+  color: var(--navy);
+  font-weight: 700;
+}
+.blank.armed, .blank.drop-ready {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.22);
+  background: #e7f1fc;
+}
+
+.bank-label {
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f8fb;
+  align-items: center;
+}
+.bank .empty-note { margin: 0; color: var(--muted); }
+.chip {
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #8aa0b8;
+  background: white;
+  line-height: 1.3;
+  text-align: left;
+  touch-action: none;
+}
+.chip:hover, .blank:hover { border-color: var(--blue); }
+.blank { touch-action: none; }
+
+.hint { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+.toolbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 18;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line);
+}
+.toolbar .push { margin-right: auto; }
+
+.modal-back {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(14, 42, 71, 0.46);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.modal {
+  width: min(560px, 100%);
+  max-height: min(80vh, 720px);
+  overflow: auto;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(14, 42, 71, 0.2);
+}
+.modal h2 { margin-bottom: 8px; }
+.modal p { margin: 0 0 10px; }
+.modal .actions { margin-top: 16px; }
+
+.qgrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.qcell {
+  min-height: 48px;
+  border-radius: 6px;
+  border: 1px solid #b7c5d4;
+  background: white;
+  font-weight: 700;
+}
+.qcell.filled { background: var(--blue); color: white; border-color: var(--blue); }
+.qcell.current { box-shadow: inset 0 0 0 3px var(--focus); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 14px; margin: 0; }
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #b7c5d4;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.swatch.on { background: var(--blue); border-color: var(--blue); }
+
+.score-wrap { text-align: center; padding: 8px 8px 4px; }
+.score {
+  margin: 6px 0;
+  font-size: 56px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  line-height: 1;
+}
+.score small { font-size: 28px; color: var(--muted); font-weight: 650; }
+.score-note { margin: 8px 0 0; color: var(--muted); }
+
+.banner {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff6dd;
+  border: 1px solid #efd48a;
+}
+
+.result {
+  margin-top: 14px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.result.correct { border-left-color: var(--ok); }
+.result.wrong { border-left-color: var(--bad); }
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.badge {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.no { background: var(--bad-bg); color: var(--bad); }
+.said { margin: 10px 0; color: var(--muted); }
+.said b { color: var(--ink); }
+.answer-line { margin: 6px 0; }
+.note { margin: 8px 0; color: var(--navy); }
+.mistake {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: #fbfcfe;
+  border-radius: 6px;
+}
+
+.history { list-style: none; margin: 0; padding: 0; }
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.history li:first-child { border-top: 0; }
+.history button.row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.history .when { color: var(--muted); }
+.tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef3f9;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.streak-num { font-size: 28px; color: var(--navy); font-weight: 750; }
+.loading { padding: 48px 20px; text-align: center; color: var(--muted); }
+
+.drag-ghost {
+  position: fixed;
+  z-index: 40;
+  transform: translate(-50%, -70%);
+  pointer-events: none;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(14, 42, 71, 0.28);
+}
+body.dragging { user-select: none; }
+
+.noscript {
+  max-width: 40rem;
+  margin: 24px auto;
+  padding: 16px;
+  background: white;
+}
+
+@media (max-width: 700px) {
+  .stage { width: min(100% - 16px, 920px); padding-top: 14px; }
+  .card { padding: 16px; }
+  .stats { grid-template-columns: 1fr; }
+  .topbar, .subbar, .toolbar { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 24px; }
+  .score { font-size: 46px; }
+  .qgrid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 800px) {
+  .qgrid { grid-template-columns: repeat(10, 1fr); }
+}
+
+@media print {
+  body { background: white; }
+  .topbar, .toolbar, .noprint, .actions { display: none !important; }
+  .stage { width: 100%; }
+  .card, .result { box-shadow: none; }
+  .result { break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <noscript>
+    <p class="noscript">This practice app needs JavaScript. Enable JavaScript and reload the page.</p>
+  </noscript>
+  <script>
+/* Compiles bank.json into scored items.
+   Sentence format: fixed words stay as text, and {chunks} are the movable pieces.
+   alternatives use the same chunks in another grammatical order. extra is an unused chunk. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.TOEFL_BANK = api;
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  const TIMING = {
+    sectionMinutes: 23,
+    emailMinutes: 7,
+    discussionMinutes: 10,
+    officialBuildItems: 10,
+    officialBuildMinutes: 6,
+    sessionItems: 20,
+    secondsPerItem: 36,
+    practiceSeconds: 20 * 36,
+  };
+
+  function parseMarked(sentence) {
+    const parts = [];
+    const chunks = [];
+    const pattern = /\{([^{}]+)\}/g;
+    let last = 0;
+    let match = pattern.exec(sentence);
+    while (match) {
+      parts.push(sentence.slice(last, match.index));
+      chunks.push(match[1]);
+      parts.push(null);
+      last = match.index + match[0].length;
+      match = pattern.exec(sentence);
+    }
+    parts.push(sentence.slice(last));
+    return { parts, chunks };
+  }
+
+  function capitalizeSentence(text) {
+    return text.replace(/^([^A-Za-z]*)([a-z])/, (_, prefix, letter) => prefix + letter.toUpperCase());
+  }
+
+  function renderParts(parts, texts) {
+    let index = 0;
+    let raw = "";
+    for (const part of parts) {
+      if (part === null) {
+        const text = texts[index++];
+        raw += text == null || text === "" ? "_____" : text;
+      } else {
+        raw += part;
+      }
+    }
+    return capitalizeSentence(raw);
+  }
+
+  function multiset(values) {
+    const counts = new Map();
+    for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
+    return counts;
+  }
+
+  function sameMultiset(left, right) {
+    const a = multiset(left);
+    const b = multiset(right);
+    if (a.size !== b.size) return false;
+    for (const [key, count] of a) if (b.get(key) !== count) return false;
+    return true;
+  }
+
+  function compileItem(raw, index) {
+    const main = parseMarked(raw.sentence);
+    const alternatives = (raw.alternatives || []).map(parseMarked);
+    const extra = raw.extra || [];
+    const id = raw.id || "b" + String(index + 1).padStart(3, "0");
+    const chunkTexts = main.chunks.concat(extra);
+    const chunks = chunkTexts.map((text, chunkIndex) => ({ id: "c" + chunkIndex, text }));
+    const accept = [main.chunks.slice()].concat(alternatives.map((alt) => alt.chunks.slice()));
+    return {
+      id,
+      difficulty: raw.difficulty,
+      grammar: raw.grammar,
+      prompt: raw.prompt,
+      parts: main.parts,
+      chunks,
+      accept,
+      correct: renderParts(main.parts, main.chunks),
+      analysis: raw.analysis,
+      mistake: raw.mistake,
+    };
+  }
+
+  function compileBank(data) {
+    const list = Array.isArray(data) ? data : data.items;
+    return list.map(compileItem);
+  }
+
+  function blankCount(item) {
+    return item.parts.filter((part) => part === null).length;
+  }
+
+  function chunkText(item, id) {
+    const chunk = item.chunks.find((entry) => entry.id === id);
+    return chunk ? chunk.text : null;
+  }
+
+  function textsFor(item, ids) {
+    if (!Array.isArray(ids) || ids.length !== blankCount(item)) return null;
+    return ids.map((id) => (id == null ? null : chunkText(item, id)));
+  }
+
+  function renderSentence(item, texts) {
+    return renderParts(item.parts, texts);
+  }
+
+  function isCorrect(item, ids) {
+    const texts = textsFor(item, ids);
+    if (!texts || texts.some((text) => text == null)) return false;
+    return item.accept.some(
+      (sequence) => sequence.length === texts.length && sequence.every((text, index) => text === texts[index])
+    );
+  }
+
+  function diagnose(item, ids) {
+    const preferred = item.accept[0];
+    const texts = textsFor(item, ids) || [];
+    if (isCorrect(item, ids)) return { correct: true, empties: 0, extras: [], sameChunks: true };
+    const empties = texts.filter((text) => text == null).length;
+    const used = texts.filter((text) => text != null);
+    const allowed = multiset(preferred);
+    const seen = multiset(used);
+    const extras = [];
+    for (const [text, count] of seen) {
+      if (count > (allowed.get(text) || 0)) extras.push(text);
+    }
+    const sameChunks = empties === 0 && extras.length === 0 && used.length === preferred.length;
+    return { correct: false, empties, extras, sameChunks };
+  }
+
+  function extraChunks(item) {
+    const used = multiset(item.accept[0]);
+    const extras = [];
+    for (const chunk of item.chunks) {
+      const left = used.get(chunk.text) || 0;
+      if (left > 0) used.set(chunk.text, left - 1);
+      else extras.push(chunk.text);
+    }
+    return extras;
+  }
+
+  return {
+    TIMING,
+    compileBank,
+    compileItem,
+    parseMarked,
+    blankCount,
+    chunkText,
+    textsFor,
+    renderSentence,
+    isCorrect,
+    diagnose,
+    extraChunks,
+    sameMultiset,
+    capitalizeSentence,
+  };
+});
+
+  </script>
+  <script>
+(function (root, factory) {
+  const api = factory(typeof module === "object" && module.exports ? require("./bank") : root.TOEFL_BANK);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.TOEFL_LOGIC = api;
+})(typeof window !== "undefined" ? window : globalThis, function (bankApi) {
+  const { TIMING, blankCount, isCorrect, diagnose, renderSentence, chunkText } = bankApi;
+
+  function shuffle(values, random) {
+    const copy = values.slice();
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(random() * (index + 1));
+      const held = copy[index];
+      copy[index] = copy[swap];
+      copy[swap] = held;
+    }
+    return copy;
+  }
+
+  function mixPick(ranked, count) {
+    const picked = [];
+    const pool = ranked.slice();
+    const usedGrammar = new Map();
+    const usedDiff = new Map();
+    const targetFor = (difficulty) => {
+      if (count >= 18) return { 1: 6, 2: 8, 3: 6 }[difficulty];
+      return Math.ceil(count / 3);
+    };
+    while (picked.length < count && pool.length) {
+      let best = 0;
+      let bestScore = Infinity;
+      for (let index = 0; index < pool.length; index += 1) {
+        const item = pool[index];
+        const grammarCount = usedGrammar.get(item.grammar) || 0;
+        const difficultyCount = usedDiff.get(item.difficulty) || 0;
+        const over = difficultyCount >= targetFor(item.difficulty) ? 3 : 0;
+        const score = grammarCount * 10 + over + index * 0.01;
+        if (score < bestScore) {
+          bestScore = score;
+          best = index;
+        }
+      }
+      const [item] = pool.splice(best, 1);
+      picked.push(item);
+      usedGrammar.set(item.grammar, (usedGrammar.get(item.grammar) || 0) + 1);
+      usedDiff.set(item.difficulty, (usedDiff.get(item.difficulty) || 0) + 1);
+    }
+    return picked;
+  }
+
+  function selectSession(items, stats, count, random) {
+    const roll = random || Math.random;
+    const unseen = [];
+    const seen = [];
+    items.forEach((item) => {
+      if (stats[item.id] && stats[item.id].attempts) seen.push(item);
+      else unseen.push(item);
+    });
+    seen.sort((a, b) => String(stats[a.id].lastAt || "").localeCompare(String(stats[b.id].lastAt || "")));
+    const ranked = shuffle(unseen, roll).concat(seen);
+    return shuffle(mixPick(ranked, count), roll);
+  }
+
+  function selectReview(items, stats, count, random) {
+    const roll = random || Math.random;
+    const wrong = items.filter((item) => stats[item.id] && stats[item.id].lastCorrect === false);
+    wrong.sort((a, b) => {
+      const byCount = (stats[b.id].wrong || 0) - (stats[a.id].wrong || 0);
+      if (byCount) return byCount;
+      return String(stats[b.id].lastAt || "").localeCompare(String(stats[a.id].lastAt || ""));
+    });
+    return shuffle(mixPick(wrong, Math.min(count, wrong.length)), roll);
+  }
+
+  function createAttempt(items, now, random, mode) {
+    const roll = random || Math.random;
+    const seconds = items.length * TIMING.secondsPerItem;
+    return {
+      version: 2,
+      mode: mode || "daily",
+      startedAt: now,
+      deadline: now + seconds * 1000,
+      index: 0,
+      itemIds: items.map((item) => item.id),
+      answers: items.map((item) => Array(blankCount(item)).fill(null)),
+      banks: items.map((item) => shuffle(item.chunks.map((chunk) => chunk.id), roll)),
+    };
+  }
+
+  function placeChunk(answers, chunkId, toSlot) {
+    const slots = answers.slice();
+    const from = slots.indexOf(chunkId);
+    if (from === toSlot) return slots;
+    const occupant = slots[toSlot];
+    if (from !== -1) slots[from] = null;
+    slots[toSlot] = chunkId;
+    if (occupant && from !== -1) slots[from] = occupant;
+    return slots;
+  }
+
+  function formatTime(totalSeconds) {
+    const safe = Math.max(0, Math.ceil(totalSeconds));
+    const minutes = Math.floor(safe / 60);
+    const seconds = safe % 60;
+    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  }
+
+  function remainingSeconds(attempt, now) {
+    return Math.max(0, (attempt.deadline - now) / 1000);
+  }
+
+  function yourSentence(item, ids) {
+    const texts = (ids || []).map((id) => (id == null ? null : chunkText(item, id)));
+    while (texts.length < blankCount(item)) texts.push(null);
+    return renderSentence(item, texts.slice(0, blankCount(item)));
+  }
+
+  function indexItems(items) {
+    return new Map(items.map((item) => [item.id, item]));
+  }
+
+  function grade(items, attempt, now) {
+    const byId = indexItems(items);
+    const allowed = attempt.itemIds.length * TIMING.secondsPerItem;
+    const elapsed = Math.min(allowed, Math.max(0, Math.round((now - attempt.startedAt) / 1000)));
+    const results = attempt.itemIds.map((id, index) => {
+      const item = byId.get(id);
+      const ids = attempt.answers[index] || [];
+      const report = diagnose(item, ids);
+      return {
+        id: item.id,
+        grammar: item.grammar,
+        difficulty: item.difficulty,
+        prompt: item.prompt,
+        correct: report.correct,
+        yours: yourSentence(item, ids),
+        correctSentence: item.correct,
+        alternates: item.accept.slice(1).map((sequence) => renderSentence(item, sequence)),
+        analysis: item.analysis,
+        mistake: item.mistake,
+        empties: report.empties,
+        extras: report.extras,
+        sameChunks: report.sameChunks,
+        incomplete: report.empties > 0,
+      };
+    });
+    return {
+      mode: attempt.mode,
+      score: results.filter((result) => result.correct).length,
+      total: results.length,
+      secondsUsed: elapsed,
+      secondsAllowed: allowed,
+      timedOut: now >= attempt.deadline,
+      finishedAt: new Date(now).toISOString(),
+      results,
+    };
+  }
+
+  function isFilled(item, ids) {
+    return Array.isArray(ids) && ids.length === blankCount(item) && ids.every((id) => id != null);
+  }
+
+  function localDate(timestamp) {
+    const date = new Date(timestamp);
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function previousDate(dateString) {
+    const [year, month, day] = dateString.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    date.setDate(date.getDate() - 1);
+    return localDate(date.getTime());
+  }
+
+  function emptyProgress() {
+    return { version: 1, items: {}, sessions: [], streak: { current: 0, best: 0, lastDate: "" } };
+  }
+
+  function recordSession(progress, session) {
+    const next = {
+      version: 1,
+      items: { ...progress.items },
+      sessions: progress.sessions.slice(),
+      streak: { ...progress.streak },
+    };
+    (session.outcomes || []).forEach((outcome) => {
+      const prior = next.items[outcome.id] || { attempts: 0, correct: 0, wrong: 0, lastCorrect: false, lastAt: "" };
+      next.items[outcome.id] = {
+        attempts: prior.attempts + 1,
+        correct: prior.correct + (outcome.correct ? 1 : 0),
+        wrong: prior.wrong + (outcome.correct ? 0 : 1),
+        lastCorrect: outcome.correct,
+        lastAt: session.finishedAt,
+      };
+    });
+    const day = localDate(Date.parse(session.finishedAt));
+    if (next.streak.lastDate === day) {
+      /* A second session on the same day keeps the streak. */
+    } else if (next.streak.lastDate === previousDate(day)) {
+      next.streak.current += 1;
+    } else {
+      next.streak.current = 1;
+    }
+    next.streak.lastDate = day;
+    next.streak.best = Math.max(next.streak.best || 0, next.streak.current);
+    next.sessions.unshift({
+      finishedAt: session.finishedAt,
+      date: day,
+      mode: session.mode,
+      score: session.score,
+      total: session.total,
+      secondsUsed: session.secondsUsed,
+      secondsAllowed: session.secondsAllowed,
+      timedOut: session.timedOut,
+      outcomes: session.outcomes || [],
+    });
+    next.sessions = next.sessions.slice(0, 60);
+    return next;
+  }
+
+  return {
+    TIMING,
+    shuffle,
+    selectSession,
+    selectReview,
+    createAttempt,
+    placeChunk,
+    formatTime,
+    remainingSeconds,
+    grade,
+    isFilled,
+    isCorrect,
+    yourSentence,
+    localDate,
+    emptyProgress,
+    recordSession,
+    blankCount,
+  };
+});
+
+  </script>
+  <script>
+window.TOEFL_BANK_DATA = {"version":1,"secondsPerItem":36,"note":"Original practice items. Edit this file, or edit scripts/build_bank.py and regenerate it.","items":[{"grammar":"Embedded wh-question","difficulty":2,"prompt":"I still need a copy of the lab safety form.","sentence":"{do you know} {where} {the department office} {keeps} {the spare copies}?","extra":["does"],"alternatives":[],"analysis":"After “Do you know where”, the subject “the department office” comes before “keeps”. “Does” would open a direct question, so it stays in the bank.","mistake":"Do you know where does the department office keep the spare copies?","id":"b001"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"The tag fell off my water bottle.","sentence":"{Could you tell me} {where} {the front desk} {keeps labeled bottles}?","extra":["does"],"alternatives":[],"analysis":"“Could you tell me where” takes statement order. The subject “the front desk” comes before “keeps labeled bottles”.","mistake":"Could you tell me where does the front desk keep labeled bottles?","id":"b002"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"I need a same-day appointment.","sentence":"I wonder {when} {the writing center} {stops taking} {same-day appointments}.","extra":["does"],"alternatives":[],"analysis":"After “wonder when”, say “the writing center stops taking”. The subject stays in front of the verb.","mistake":"I wonder when does the writing center stop taking same-day appointments.","id":"b003"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"Someone has to water the greenhouse this weekend.","sentence":"{Do you know} {who} {the greenhouse} {named as the weekend waterer}?","extra":["did"],"alternatives":[],"analysis":"“Who” is the object of “named”, so the clause is “the greenhouse named”. “Did” would invert it.","mistake":"Do you know who did the greenhouse name as the weekend waterer?","id":"b004"},{"grammar":"Embedded wh-question","difficulty":3,"prompt":"These old maps tear if you roll them.","sentence":"{Can you ask} {how} {the archive} {wants fragile maps handled}?","extra":["does"],"alternatives":[],"analysis":"Inside “ask how”, the subject “the archive” comes before “wants”. Leave “does” in the bank.","mistake":"Can you ask how does the archive want fragile maps handled?","id":"b005"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"I have to store the soil samples tonight.","sentence":"{Do you remember} {what time} {the field station} {locks the sample fridge}?","extra":["does"],"alternatives":[],"analysis":"After “what time”, use “the field station locks”. That is statement order, so “does” is extra.","mistake":"Do you remember what time does the field station lock the sample fridge?","id":"b006"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"My internship interview is tomorrow morning.","sentence":"{Would you check} {where} {the career office} {posted the interview list}?","extra":["did"],"alternatives":[],"analysis":"“Where” is followed by the subject “the career office” and then “posted”. “Did” belongs to a direct question.","mistake":"Would you check where did the career office post the interview list?","id":"b007"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"The robotics wiring looks different today.","sentence":"{Do you know} {what} {the mentor} {changed in the wiring diagram}?","extra":["did"],"alternatives":[],"analysis":"“What” is the object of “changed”, so “the mentor” stays in front of the verb. “Did” stays in the bank.","mistake":"Do you know what did the mentor change in the wiring diagram?","id":"b008"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"The election story still has no byline.","sentence":"{Can you see} {who} {the editors} {assigned to the election story}?","extra":["did"],"alternatives":[],"analysis":"“Who” is the object of “assigned”. The subject “the editors” comes before the verb.","mistake":"Can you see who did the editors assign to the election story?","id":"b009"},{"grammar":"Embedded wh-question","difficulty":1,"prompt":"I left a recording in the language lab.","sentence":"I forget {when} {the language lab} {erases overnight recordings}.","extra":["does"],"alternatives":[],"analysis":"“Forget when” is an embedded question. “The language lab” comes before “erases”.","mistake":"I forget when does the language lab erase overnight recordings.","id":"b010"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"The camera I reserved is not on the shelf.","sentence":"{Do you know} {how long} {the equipment cage} {holds a reserved camera}?","extra":["does"],"alternatives":[],"analysis":"After “how long”, the subject “the equipment cage” comes before “holds”. “Does” is unused.","mistake":"Do you know how long does the equipment cage hold a reserved camera?","id":"b011"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"Tonight's observing session needs another eyepiece.","sentence":"{Could you tell me} {where} {the astronomy club} {stores the spare eyepieces}?","extra":["does"],"alternatives":[],"analysis":"“Where the astronomy club stores” keeps the subject before the verb. “Does” stays in the bank.","mistake":"Could you tell me where does the astronomy club store the spare eyepieces?","id":"b012"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"I missed the note about the second movement.","sentence":"{Do you remember} {what} {the guest critic} {said about the second movement}?","extra":["did"],"alternatives":[],"analysis":"“What” is the object of “said”, so “the guest critic said” stays in statement order.","mistake":"Do you remember what did the guest critic say about the second movement?","id":"b013"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"Professor Shah is away on Thursday.","sentence":"{Does anyone know} {who} {is covering office hours} {for her}?","extra":["does"],"alternatives":[],"analysis":"Here “who” is the subject, so the verb stays with it: “who is covering office hours”. The phrase “for her” comes at the end.","mistake":"Does anyone know who for her is covering office hours?","id":"b014"},{"grammar":"Embedded wh-question","difficulty":2,"prompt":"The bike shop said my wheel was ready yesterday.","sentence":"{Do you know} {where} {they left} {the repaired wheel}?","extra":["did"],"alternatives":[],"analysis":"After “where”, say “they left the repaired wheel”. The subject “they” comes before “left”.","mistake":"Do you know where did they leave the repaired wheel?","id":"b015"},{"grammar":"Embedded wh-question","difficulty":3,"prompt":"The dining survey is still open.","sentence":"{Can you tell me} {how} {students} {are supposed to submit} {the dining survey}?","extra":["do"],"alternatives":[],"analysis":"After “how”, the subject “students” comes before “are supposed to submit”. “Do” would make it a direct question.","mistake":"Can you tell me how do students submit the dining survey?","id":"b016"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"The scholarship interview might be moved to Friday.","sentence":"{do you know} {whether} {the panel} {has posted} {the new time}?","extra":["did"],"alternatives":[],"analysis":"“Whether” introduces the yes/no idea. Inside it, “the panel has posted the new time” stays in statement order. “Did” is extra.","mistake":"Do you know whether did the panel post the new time?","id":"b017"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"I am not sure the choir can add a rehearsal.","sentence":"{Could you ask} {whether} {the director} {approved the extra rehearsal}?","extra":["did"],"alternatives":[],"analysis":"After “whether”, the subject “the director” comes before “approved”. “Did” stays in the bank.","mistake":"Could you ask whether did the director approve the extra rehearsal?","id":"b018"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"The corrected aid form is still in my bag.","sentence":"{Can you check} {whether} {financial aid} {received} {the corrected page}?","extra":["did"],"alternatives":[],"analysis":"“Whether” is followed by “financial aid received the corrected page”. The subject comes before the verb.","mistake":"Can you check whether did financial aid receive the corrected page?","id":"b019"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"I need the overload form stamped today.","sentence":"I wonder {whether} {the registrar} {has stamped} {the overload form}.","extra":["did"],"alternatives":[],"analysis":"After “wonder whether”, use “the registrar has stamped”. “Did” would invert the clause.","mistake":"I wonder whether did the registrar stamp the overload form.","id":"b020"},{"grammar":"Embedded yes/no question","difficulty":3,"prompt":"We cannot interview anyone until the protocol is cleared.","sentence":"{Do you know} {whether} {the ethics board} {has cleared} {the interview protocol}?","extra":["did"],"alternatives":[],"analysis":"“Whether” plus statement order gives “the ethics board has cleared”. Leave “did” unused.","mistake":"Do you know whether did the ethics board clear the interview protocol?","id":"b021"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"The health center line looked long at noon.","sentence":"{Could you see} {whether} {any flu-shot slots} {are still open}?","extra":["do"],"alternatives":[],"analysis":"After “whether”, the subject “any flu-shot slots” comes before “are still open”.","mistake":"Could you see whether are any flu-shot slots still open?","id":"b022"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"My capstone draft used a figure from another paper.","sentence":"{Would you ask} {whether} {we need permission} {to reprint the figure}?","extra":["do"],"alternatives":[],"analysis":"“Whether we need permission” keeps the subject before the verb. The infinitive “to reprint the figure” tells what the permission is for.","mistake":"Would you ask whether do we need permission to reprint the figure?","id":"b023"},{"grammar":"Embedded yes/no question","difficulty":1,"prompt":"The shuttle board is dark.","sentence":"Do you know {whether} {the late shuttle} {is still running}?","extra":["does"],"alternatives":[],"analysis":"After “whether”, say “the late shuttle is still running”. The subject stays before the verb.","mistake":"Do you know whether is the late shuttle still running?","id":"b024"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"I left the consent forms in the office.","sentence":"{Can you tell me} {whether} {the participants} {have signed} {every form}?","extra":["did"],"alternatives":[],"analysis":"“Whether the participants have signed every form” is statement order inside the larger question.","mistake":"Can you tell me whether have the participants signed every form?","id":"b025"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"The greenhouse alarm was blinking this morning.","sentence":"{Does anyone know} {whether} {the night sensor} {was reset}?","extra":["did"],"alternatives":[],"analysis":"After “whether”, the subject “the night sensor” comes before “was reset”. “Did” is the extra chunk.","mistake":"Does anyone know whether did the night sensor get reset?","id":"b026"},{"grammar":"Embedded yes/no question","difficulty":3,"prompt":"Our posters may not be allowed in the atrium.","sentence":"I need to learn {whether} {the building office} {allows student posters} {in the atrium}.","extra":["does"],"alternatives":[],"analysis":"“Learn whether” is followed by “the building office allows”. The place phrase “in the atrium” comes at the end.","mistake":"I need to learn whether does the building office allow student posters in the atrium.","id":"b027"},{"grammar":"Embedded yes/no question","difficulty":2,"prompt":"The guest speaker might stay for lunch.","sentence":"{Could you find out} {whether} {Dr. Okonkwo} {can join the lunch}?","extra":["does"],"alternatives":[],"analysis":"After “whether”, the name “Dr. Okonkwo” is the subject and comes before “can join”.","mistake":"Could you find out whether can Dr. Okonkwo join the lunch?","id":"b028"},{"grammar":"Question word order","difficulty":1,"prompt":"Professor Shah wants the draft before noon.","sentence":"Have you {sent} {her} {the revised outline} yet?","extra":[],"alternatives":[],"analysis":"The pronoun “her” comes right after “sent”, and “the revised outline” is the thing that was sent. “Yet” is already at the end of the question.","mistake":"Have you sent the revised outline her yet?","id":"b029"},{"grammar":"Question word order","difficulty":1,"prompt":"I cannot find the attendance sheet.","sentence":"Would you {pass} {her} {the attendance sheet}?","extra":[],"alternatives":[],"analysis":"After “pass”, the person “her” comes before the thing, “the attendance sheet”.","mistake":"Would you pass the attendance sheet her?","id":"b030"},{"grammar":"Question word order","difficulty":1,"prompt":"The field notebook is still on my desk.","sentence":"Could you {lend} {me} {the field notebook} tomorrow?","extra":[],"alternatives":[],"analysis":"“Lend” is followed by the person “me” and then the thing being lent.","mistake":"Could you lend the field notebook me tomorrow?","id":"b031"},{"grammar":"Question word order","difficulty":2,"prompt":"The budget still shows last year's prices.","sentence":"Did you {show} {him} {the revised budget} yet?","extra":[],"alternatives":[],"analysis":"In “show him the revised budget”, the pronoun comes before the full noun phrase.","mistake":"Did you show the revised budget him yet?","id":"b032"},{"grammar":"Question word order","difficulty":2,"prompt":"We need one more signature on the travel form.","sentence":"Have you {asked} {them} {for the signature} yet?","extra":[],"alternatives":[],"analysis":"“Asked them” puts the people right after the verb. “For the signature” tells what you asked for.","mistake":"Have you asked for the signature them yet?","id":"b033"},{"grammar":"Question word order","difficulty":1,"prompt":"The lab printer is out of paper again.","sentence":"Did you {tell} {her} {about the printer}?","extra":[],"alternatives":[],"analysis":"“Tell her” comes before the topic “about the printer”.","mistake":"Did you tell about the printer her?","id":"b034"},{"grammar":"Question word order","difficulty":2,"prompt":"I heard the debate final was close.","sentence":"Did {your team} {win} {the final round}?","extra":[],"alternatives":[],"analysis":"A yes/no question puts the subject “your team” right after “Did”, then the verb “win” and its object.","mistake":"Did win your team the final round?","id":"b035"},{"grammar":"Question word order","difficulty":2,"prompt":"The new scoreboard is on.","sentence":"Where {are} {the players} {warming up}?","extra":[],"alternatives":[],"analysis":"A direct where-question inverts the auxiliary and the subject: “are the players”, then “warming up”.","mistake":"Where the players are warming up?","id":"b036"},{"grammar":"Question word order","difficulty":2,"prompt":"I might join the museum visit.","sentence":"What time {does} {the bus} {leave campus}?","extra":["leaves"],"alternatives":[],"analysis":"A direct question uses “does” before the subject: “does the bus leave”. The main verb “leave” has no ending.","mistake":"What time does the bus leaves campus?","id":"b037"},{"grammar":"Question word order","difficulty":2,"prompt":"The clinic closes early on Fridays.","sentence":"How late {is} {the clinic} {open today}?","extra":[],"alternatives":[],"analysis":"“How late” is followed by the verb “is” and then the subject “the clinic”.","mistake":"How late the clinic is open today?","id":"b038"},{"grammar":"Question word order","difficulty":1,"prompt":"I saved you a seat in the front row.","sentence":"Are {you} {coming} {to the recital}?","extra":[],"alternatives":[],"analysis":"A yes/no question starts with the auxiliary, then the subject “you”, then the rest of the verb.","mistake":"Are coming you to the recital?","id":"b039"},{"grammar":"Question word order","difficulty":3,"prompt":"The workshop handout has no page numbers.","sentence":"Which {draft} {did} {the tutor} {mark first}?","extra":[],"alternatives":[],"analysis":"“Which draft” is the object, so it comes first. Then the question inverts: “did the tutor mark”.","mistake":"Which draft the tutor did mark first?","id":"b040"},{"grammar":"Negative question","difficulty":2,"prompt":"I'm going to submit the form at the counter now.","sentence":"{didn't you hear} {the service counter} {closes early today}?","extra":["doesn't"],"alternatives":[],"analysis":"The reply is a surprised negative question, so it opens with “Didn't you hear”. The news after it is a statement: “the service counter closes early today”.","mistake":"Didn't you hear doesn't the service counter close early today?","id":"b041"},{"grammar":"Negative question","difficulty":2,"prompt":"I was heading to the reserve desk for that book.","sentence":"{Didn't you hear} {the reserve desk} {stops lending} {at four}?","extra":["does"],"alternatives":[],"analysis":"“Didn't you hear” introduces the news in statement order: “the reserve desk stops lending at four”.","mistake":"Didn't you hear does the reserve desk stop lending at four?","id":"b042"},{"grammar":"Negative question","difficulty":2,"prompt":"Let's eat in the courtyard.","sentence":"{Didn't you notice} {the courtyard} {is closed} {for the fair}?","extra":["isn't"],"alternatives":[],"analysis":"After “Didn't you notice”, the clause “the courtyard is closed for the fair” uses statement order.","mistake":"Didn't you notice is the courtyard closed for the fair?","id":"b043"},{"grammar":"Negative question","difficulty":1,"prompt":"I brought cash for the ticket booth.","sentence":"{Don't you remember} {the booth} {takes cards now}?","extra":["does"],"alternatives":[],"analysis":"“Don't you remember” is the question opener. What you remember is stated as “the booth takes cards now”.","mistake":"Don't you remember does the booth take cards now?","id":"b044"},{"grammar":"Negative question","difficulty":2,"prompt":"I'll call the studio after dinner.","sentence":"{Hasn't} {the studio} {already closed} {for the night}?","extra":[],"alternatives":[],"analysis":"This negative question inverts “Hasn't” and “the studio”, then uses “already closed”.","mistake":"Hasn't already closed the studio for the night?","id":"b045"},{"grammar":"Negative question","difficulty":2,"prompt":"We can still change the slide order.","sentence":"{Wasn't} {the slide order} {frozen} {yesterday}?","extra":[],"alternatives":[],"analysis":"“Wasn't” comes before the subject “the slide order”. “Frozen yesterday” completes the verb.","mistake":"Wasn't frozen the slide order yesterday?","id":"b046"},{"grammar":"Negative question","difficulty":3,"prompt":"I thought the advisor signed this cover page.","sentence":"{Isn't} {this} {the cover page} {she signed}?","extra":[],"alternatives":[],"analysis":"“Isn't this” is the inverted opening. “The cover page she signed” identifies which page.","mistake":"Isn't the cover page this she signed?","id":"b047"},{"grammar":"Negative question","difficulty":2,"prompt":"The chemistry stockroom looks dark.","sentence":"{Shouldn't} {someone} {be on duty} {until six}?","extra":[],"alternatives":[],"analysis":"“Shouldn't someone” puts the auxiliary before the subject. “Be on duty until six” completes the idea.","mistake":"Shouldn't be on duty someone until six?","id":"b048"},{"grammar":"Adverbial time","difficulty":2,"prompt":"Can you stay for the whole rehearsal?","sentence":"I {can stay} {only until} {the conductor} {finishes the first act}.","extra":[],"alternatives":[],"analysis":"The time limit belongs to the verb, so “only until” comes right after “can stay”. “The conductor” is the subject of “finishes”.","mistake":"I only until the conductor finishes the first act can stay.","id":"b049"},{"grammar":"Adverbial time","difficulty":2,"prompt":"What time can I pick up the form?","sentence":"The office {does not open} {until} {half an hour} {before the first class}.","extra":[],"alternatives":[],"analysis":"“Does not open until” names the earliest time. “Half an hour” comes before “before the first class” because it measures that gap.","mistake":"The office does not open before the first class until half an hour.","id":"b050"},{"grammar":"Adverbial time","difficulty":2,"prompt":"When should I send the scan?","sentence":"I will {send the file} {as soon as} {the scan} {is finished}.","extra":[],"alternatives":[],"analysis":"“As soon as” starts the time clause and comes after “send the file”. Inside the clause, “the scan” comes before “is finished”.","mistake":"I will as soon as the scan is finished send the file.","id":"b051"},{"grammar":"Adverbial time","difficulty":2,"prompt":"Is the practice room free after lunch?","sentence":"We {can use it} {only after} {the quartet} {finishes at one}.","extra":[],"alternatives":[],"analysis":"“Only after” limits “can use it”, so it follows that verb phrase. “The quartet finishes at one” is the time clause.","mistake":"We only after the quartet finishes at one can use it.","id":"b052"},{"grammar":"Adverbial time","difficulty":1,"prompt":"The advisor wants the slides tonight.","sentence":"She {reviews her notes} {every evening} {before the morning quiz}.","extra":[],"alternatives":[],"analysis":"The habit “reviews her notes” comes first, then how often, “every evening”, then the deadline “before the morning quiz”.","mistake":"She every evening before the morning quiz reviews her notes.","id":"b053"},{"grammar":"Adverbial time","difficulty":2,"prompt":"Can the greenhouse wait until Monday?","sentence":"The seedlings {need water} {at least} {an hour} {before sunset}.","extra":[],"alternatives":[],"analysis":"“Need water” is the action. “At least an hour before sunset” is the time phrase and follows the verb.","mistake":"The seedlings at least an hour before sunset need water.","id":"b054"},{"grammar":"Adverbial time","difficulty":2,"prompt":"I might miss the start of the lecture.","sentence":"The hall {opens} {twenty minutes} {before} {the guest lecture}.","extra":[],"alternatives":[],"analysis":"“Opens” is followed by the time phrase “twenty minutes before the guest lecture”. “Before” links the amount of time to the event.","mistake":"The hall before the guest lecture opens twenty minutes.","id":"b055"},{"grammar":"Adverbial time","difficulty":3,"prompt":"The archive closes earlier on Fridays.","sentence":"Readers {must return maps} {to the desk} {half an hour} {before closing}.","extra":[],"alternatives":[],"analysis":"The verb and its place come first: “return maps to the desk”. The deadline “half an hour before closing” comes after that.","mistake":"Readers half an hour before closing must return maps to the desk.","id":"b056"},{"grammar":"Adverbial time","difficulty":2,"prompt":"When did the lab report get submitted?","sentence":"She {turned it in} {just after} {the bell} {rang at noon}.","extra":[],"alternatives":[],"analysis":"“Turned it in” is the action. “Just after the bell rang at noon” tells when, with “the bell” before “rang”.","mistake":"She just after the bell rang at noon turned it in.","id":"b057"},{"grammar":"Adverbial time","difficulty":2,"prompt":"Can we rehearse in the choir room now?","sentence":"The room {is free} {only between} {the two} {afternoon classes}.","extra":[],"alternatives":[],"analysis":"“Is free only between” gives the window of time. “The two afternoon classes” completes “between”.","mistake":"The room only between the two afternoon classes is free.","id":"b058"},{"grammar":"Adverbial time","difficulty":1,"prompt":"I keep forgetting the tutoring slot.","sentence":"Tutoring {starts} {at four} {on} {Tuesdays}.","extra":[],"alternatives":["Tutoring {starts} {on} {Tuesdays} {at four}."],"analysis":"The clock time “at four” comes before the day phrase “on Tuesdays”.","mistake":"Tutoring starts on Tuesdays at four.","id":"b059"},{"grammar":"Adverbial time","difficulty":3,"prompt":"The field trip bus cannot wait.","sentence":"Please {be at the circle} {no later than} {ten minutes} {before departure}.","extra":[],"alternatives":[],"analysis":"“Be at the circle” is the instruction. “No later than ten minutes before departure” is the deadline and follows it.","mistake":"Please no later than ten minutes before departure be at the circle.","id":"b060"},{"grammar":"Not until","difficulty":2,"prompt":"Can I get a locker key this afternoon?","sentence":"The desk {does not issue keys} {until} {you show} {a student ID}.","extra":[],"alternatives":[],"analysis":"“Does not issue keys until” means the ID comes first. “You show a student ID” is the condition clause.","mistake":"The desk until you show a student ID does not issue keys.","id":"b061"},{"grammar":"Not until","difficulty":2,"prompt":"Is the studio available for recording?","sentence":"Students {may not book it} {until} {they finish} {the safety module}.","extra":[],"alternatives":[],"analysis":"“May not book it until” puts the requirement after “until”: “they finish the safety module”.","mistake":"Students until they finish the safety module may not book it.","id":"b062"},{"grammar":"Not until","difficulty":3,"prompt":"Did the journal accept the review article?","sentence":"Not until {the editors} {had checked the citations} {did they} {accept the article}.","extra":[],"alternatives":[],"analysis":"A sentence that starts with “Not until” puts the main clause in question order: “did they accept the article”. “Had checked” shows the checking finished first.","mistake":"Not until the editors had checked the citations they accepted the article.","id":"b063"},{"grammar":"Not until","difficulty":3,"prompt":"When did the team celebrate?","sentence":"Not until {the results} {were posted} {did the team} {leave the lab}.","extra":[],"alternatives":[],"analysis":"“Not until” plus a clause is followed by inversion: “did the team leave the lab”. The posting happened before they left.","mistake":"Not until the results were posted the team left the lab.","id":"b064"},{"grammar":"Not until","difficulty":3,"prompt":"Did anyone notice the missing slide?","sentence":"Not until {the rehearsal} {had ended} {did we} {notice the missing slide}.","extra":[],"alternatives":[],"analysis":"The “not until” clause comes first. The main clause then uses “did we notice”, which is question order.","mistake":"Not until the rehearsal had ended we noticed the missing slide.","id":"b065"},{"grammar":"Not until","difficulty":2,"prompt":"Can first-year students use the archive?","sentence":"They {cannot request boxes} {until} {a librarian} {approves the topic}.","extra":[],"alternatives":[],"analysis":"“Cannot request boxes until” is completed by “a librarian approves the topic”. The subject of that clause comes before the verb.","mistake":"They until a librarian approves the topic cannot request boxes.","id":"b066"},{"grammar":"Not until","difficulty":3,"prompt":"Why was the concert review late?","sentence":"Not until {the conductor} {released the program} {could the critic} {finish the review}.","extra":[],"alternatives":[],"analysis":"After “Not until” and its clause, the main clause inverts: “could the critic finish the review”.","mistake":"Not until the conductor released the program the critic could finish the review.","id":"b067"},{"grammar":"Not until","difficulty":2,"prompt":"I want to borrow a graphing calculator.","sentence":"The center {will not lend one} {until} {you leave} {a student card}.","extra":[],"alternatives":[],"analysis":"“Will not lend one until” sets the condition “you leave a student card” after “until”.","mistake":"The center until you leave a student card will not lend one.","id":"b068"},{"grammar":"Infinitive","difficulty":2,"prompt":"Why are you going to the registrar now?","sentence":"I am going {to ask} {whether} {my transfer credits} {have been posted}.","extra":[],"alternatives":[],"analysis":"“To ask” gives the reason for going. After “whether”, “my transfer credits have been posted” stays in statement order.","mistake":"I am going to ask whether have been posted my transfer credits.","id":"b069"},{"grammar":"Infinitive","difficulty":2,"prompt":"What did the editor tell you?","sentence":"She told me to {revise} {only the abstract} {before the Friday deadline}.","extra":[],"alternatives":[],"analysis":"“Told me to” is followed by the base verb “revise”, then its object “only the abstract”, then the time phrase.","mistake":"She told me to revise before the Friday deadline only the abstract.","id":"b070"},{"grammar":"Infinitive","difficulty":2,"prompt":"Why wasn't the summary posted with the slides?","sentence":"The summary {was too long} {to fit} {in the margin} {of the handout}.","extra":[],"alternatives":[],"analysis":"“Too long” is followed by the infinitive “to fit”. “Of the handout” belongs to “the margin”, so it comes after “in the margin”.","mistake":"The summary was too long to fit of the handout in the margin.","id":"b071"},{"grammar":"Infinitive","difficulty":2,"prompt":"Why did you stay after the talk?","sentence":"I stayed {to ask} {the archivist} {how} {to handle the maps}.","extra":[],"alternatives":[],"analysis":"“To ask” is the reason for staying. “How to handle the maps” keeps the infinitive after “how”, and “the archivist” is the person you ask.","mistake":"I stayed how to ask the archivist to handle the maps.","id":"b072"},{"grammar":"Infinitive","difficulty":2,"prompt":"The sample looks small for that claim.","sentence":"The sample {was large enough} {to support} {the second claim}.","extra":["enough"],"alternatives":[],"analysis":"“Enough” comes after the adjective, and the infinitive “to support the second claim” follows “large enough”.","mistake":"The sample was enough large to support the second claim.","id":"b073"},{"grammar":"Infinitive","difficulty":1,"prompt":"Why are you in the library on a Saturday?","sentence":"I came {to finish} {the literature review} {before Monday}.","extra":[],"alternatives":[],"analysis":"“To finish” gives the purpose. The object “the literature review” comes before the time phrase “before Monday”.","mistake":"I came the literature review to finish before Monday.","id":"b074"},{"grammar":"Infinitive","difficulty":2,"prompt":"What did the coach want?","sentence":"She wants us to {arrive} {early enough} {to stretch} {before warm-ups}.","extra":[],"alternatives":[],"analysis":"“Wants us to” is followed by “arrive”. “Early enough to stretch” uses “enough” before the infinitive, and “before warm-ups” ends the sentence.","mistake":"She wants us to arrive to stretch early enough before warm-ups.","id":"b075"},{"grammar":"Infinitive","difficulty":2,"prompt":"The caption is still missing.","sentence":"It is {hard} {to explain} {the figure} {without a caption}.","extra":[],"alternatives":["It is {hard} {without a caption} {to explain} {the figure}."],"analysis":"After “hard”, English uses the infinitive “to explain the figure”. “Without a caption” can follow that object or come right after “hard”.","mistake":"It is hard the figure to explain without a caption.","id":"b076"},{"grammar":"Infinitive","difficulty":3,"prompt":"Why did the clinic call you back?","sentence":"They called {to remind me} {to bring} {the insurance card} {to the visit}.","extra":[],"alternatives":[],"analysis":"The first infinitive, “to remind me”, gives the reason for the call. “To bring the insurance card” is what the reminder is about.","mistake":"They called to bring the insurance card to remind me to the visit.","id":"b077"},{"grammar":"Infinitive","difficulty":2,"prompt":"Can the robot arm reach the top shelf?","sentence":"The arm is {too short} {to reach} {the top shelf} {without a step}.","extra":[],"alternatives":[],"analysis":"“Too short” is followed by “to reach”. The object “the top shelf” comes before “without a step”.","mistake":"The arm is too short the top shelf to reach without a step.","id":"b078"},{"grammar":"Infinitive","difficulty":2,"prompt":"What should I do with this draft?","sentence":"The tutor advised me {to read it aloud} {to catch} {the long sentences}.","extra":[],"alternatives":[],"analysis":"“Advised me” is followed by the infinitive “to read it aloud”. “To catch the long sentences” gives the purpose of reading aloud.","mistake":"The tutor advised me to catch the long sentences to read it aloud.","id":"b079"},{"grammar":"Infinitive","difficulty":1,"prompt":"The sign-up list is on the counter.","sentence":"Remember {to sign} {the waiver} {before you climb}.","extra":[],"alternatives":[],"analysis":"“Remember to sign” uses an infinitive for an action you still need to do. “The waiver” is the object, and the time clause comes last.","mistake":"Remember the waiver to sign before you climb.","id":"b080"},{"grammar":"Infinitive","difficulty":3,"prompt":"Why is the microscope still in the case?","sentence":"We waited {for the lens} {to cool} {before} {we cleaned it}.","extra":[],"alternatives":[],"analysis":"“Waited for the lens to cool” uses “for” plus an object plus an infinitive. “Before we cleaned it” comes after that.","mistake":"We waited to cool for the lens before we cleaned it.","id":"b081"},{"grammar":"Infinitive","difficulty":2,"prompt":"The new students look lost.","sentence":"Offer {to walk them} {to the advising office on the second floor} {after class}.","extra":[],"alternatives":["Offer {after class} {to walk them} {to the advising office on the second floor}."],"analysis":"“Offer to walk them” is the infinitive of the offer. The destination follows “walk them”. “After class” can end the sentence or come right after “Offer”.","mistake":"Offer to the advising office on the second floor to walk them after class.","id":"b082"},{"grammar":"Article and noun","difficulty":1,"prompt":"Who from our class is on the journal staff?","sentence":"She {is} {the only student} {on} {the editorial board}.","extra":["only student"],"alternatives":[],"analysis":"“Student” still needs an article here: “the only student”. “On the editorial board” then names the group. “Only student” drops the article, so it stays in the bank.","mistake":"She is only student on the editorial board.","id":"b083"},{"grammar":"Article and noun","difficulty":2,"prompt":"The fellowship form asks for supporting documents.","sentence":"Attach {a complete copy} {of the recommendation} from {your advisor}.","extra":["complete copy"],"alternatives":[],"analysis":"“Copy” is a count noun, so the phrase is “a complete copy”. “Of the recommendation” says which document, and “your advisor” says who wrote it.","mistake":"Attach complete copy of the recommendation from your advisor.","id":"b084"},{"grammar":"Article and noun","difficulty":2,"prompt":"What should I hand the interviewer?","sentence":"Bring {a printed copy} {of your résumé} {to the interview}.","extra":["printed copy"],"alternatives":[],"analysis":"“A printed copy” needs the article because “copy” is singular. “Of your résumé” identifies it, and “to the interview” says where to bring it.","mistake":"Bring printed copy of your résumé to the interview.","id":"b085"},{"grammar":"Article and noun","difficulty":2,"prompt":"The lab report needs a figure.","sentence":"Add {a clear photo} {of the setup} {on the first page}.","extra":["clear photo"],"alternatives":[],"analysis":"“Photo” takes “a” here: “a clear photo of the setup”. “On the first page” tells where to put it.","mistake":"Add clear photo of the setup on the first page.","id":"b086"},{"grammar":"Article and noun","difficulty":1,"prompt":"Which calculator is allowed?","sentence":"You need {an approved calculator} {for} {the exam}.","extra":["approved calculator"],"alternatives":[],"analysis":"“Calculator” is singular, so it takes “an”: “an approved calculator”. “For the exam” comes next. The bare noun stays in the bank.","mistake":"You need approved calculator for the exam.","id":"b087"},{"grammar":"Article and noun","difficulty":2,"prompt":"The display case is still empty.","sentence":"We hung {the winning poster} {in} {the display case}.","extra":["winning poster"],"alternatives":[],"analysis":"“The winning poster” uses “the” because it is a specific poster. “In the display case” is the place. “Winning poster” without “the” is the extra chunk.","mistake":"We hung winning poster in the display case.","id":"b088"},{"grammar":"Article and noun","difficulty":2,"prompt":"I don't know which form to file.","sentence":"File {the absence form} {with} {the dean's office}.","extra":["absence form"],"alternatives":[],"analysis":"This form is a specific one, so the noun phrase is “the absence form”. “With the dean's office” says where it goes.","mistake":"File absence form with the dean's office.","id":"b089"},{"grammar":"Article and noun","difficulty":2,"prompt":"The citation looks incomplete.","sentence":"Name {the journal} {and the year} {of that article}.","extra":["journal"],"alternatives":["Name {the journal} {of that article} {and the year}."],"analysis":"Both nouns are specific, so the phrase keeps “the journal” and “the year”. “Of that article” can follow the whole pair or sit right after “journal”.","mistake":"Name journal and the year of that article.","id":"b090"},{"grammar":"Article and noun","difficulty":2,"prompt":"Where do I return the headset?","sentence":"Leave {the headset} {at} {the media desk}.","extra":["headset"],"alternatives":[],"analysis":"“The headset” points back to the one already mentioned. “At the media desk” is the place. A bare “headset” is the extra chunk.","mistake":"Leave headset at the media desk.","id":"b091"},{"grammar":"Article and noun","difficulty":1,"prompt":"The group needs a note taker.","sentence":"Maya became {the note taker} {for} {our group}.","extra":["note taker"],"alternatives":[],"analysis":"The role in this group is specific, so it is “the note taker”, not a bare noun. “For our group” follows it.","mistake":"Maya became note taker for our group.","id":"b092"},{"grammar":"Article and noun","difficulty":2,"prompt":"Can I submit the essay by email?","sentence":"Please email {a single PDF} {of your essay} {by noon}.","extra":["single PDF"],"alternatives":["Please email {by noon} {a single PDF} {of your essay}."],"analysis":"“PDF” is singular, so the noun phrase is “a single PDF”. “Of your essay” identifies the file. “By noon” can end the sentence or come right after “email”.","mistake":"Please email single PDF of your essay by noon.","id":"b093"},{"grammar":"Article and noun","difficulty":3,"prompt":"The syllabus lists a required novel.","sentence":"We are reading {the novel} {about} {a young archivist} {in Cairo}.","extra":["novel"],"alternatives":[],"analysis":"“The novel” is the required book, so it takes “the”. “A young archivist” is a new person in the description, so that noun takes “a”.","mistake":"We are reading novel about young archivist in Cairo.","id":"b094"},{"grammar":"Past perfect","difficulty":2,"prompt":"Why didn't you apply for the summer lab?","sentence":"I {had already accepted} {another offer} {before} {the lab posted the opening}.","extra":[],"alternatives":[],"analysis":"Accepting the offer happened first, so it is past perfect: “had already accepted”. The object comes before the “before” clause.","mistake":"I had already accepted before the lab posted the opening another offer.","id":"b095"},{"grammar":"Past perfect","difficulty":2,"prompt":"The slides were already gone when I arrived.","sentence":"Someone {had taken} {the slides} {before} {I reached the room}.","extra":[],"alternatives":[],"analysis":"The taking happened before you arrived, so the verb is “had taken”. “The slides” comes before the “before” clause.","mistake":"Someone had taken before I reached the room the slides.","id":"b096"},{"grammar":"Past perfect","difficulty":2,"prompt":"Why was the advisor surprised?","sentence":"We {had finished the draft} {before} {she} {opened the folder}.","extra":[],"alternatives":[],"analysis":"Finishing happened earlier, so the sentence uses “had finished the draft”. “Before she opened the folder” follows it.","mistake":"We before she opened the folder had finished the draft.","id":"b097"},{"grammar":"Past perfect","difficulty":3,"prompt":"The trail was empty by sunset.","sentence":"By the time {the gate closed}, the hikers {had already} {left the ridge}.","extra":["already"],"alternatives":[],"analysis":"“By the time the gate closed” is the later moment. The earlier action is past perfect: “had already left the ridge”.","mistake":"By the time the gate closed, the hikers already left the ridge.","id":"b098"},{"grammar":"Past perfect","difficulty":2,"prompt":"I couldn't find the signed waiver.","sentence":"The office {had filed it} {before} {I} {asked for a copy}.","extra":[],"alternatives":[],"analysis":"Filing happened first, so the verb is “had filed it”. The “before” clause, “I asked for a copy”, comes after the object.","mistake":"The office before I asked for a copy had filed it.","id":"b099"},{"grammar":"Past perfect","difficulty":2,"prompt":"The plant looked dry at noon.","sentence":"Nobody {had watered it} {since} {the greenhouse} {closed on Friday}.","extra":[],"alternatives":[],"analysis":"The dry plant is the later situation. “Had watered” would be the earlier action, and “since the greenhouse closed on Friday” marks that span.","mistake":"Nobody since the greenhouse closed on Friday had watered it.","id":"b100"},{"grammar":"Past perfect","difficulty":3,"prompt":"Why did the experiment fail?","sentence":"The sensor {had lost power} {before} {we} {recorded the first trial}.","extra":[],"alternatives":[],"analysis":"The power loss came first, so it is “had lost power”. “Before we recorded the first trial” comes after the object.","mistake":"The sensor before we recorded the first trial had lost power.","id":"b101"},{"grammar":"Past perfect","difficulty":2,"prompt":"The practice room was locked.","sentence":"The quartet {had ended} {before} {we} {arrived with the key}.","extra":[],"alternatives":[],"analysis":"Ending happened earlier than arriving, so the verb is “had ended”. The “before” clause follows it.","mistake":"The quartet before we arrived with the key had ended.","id":"b102"},{"grammar":"Past perfect","difficulty":1,"prompt":"There was no pizza left.","sentence":"The team {had eaten} {it} {before the meeting}.","extra":[],"alternatives":[],"analysis":"The eating happened before the meeting, so the past perfect is “had eaten it”. “Before the meeting” comes last.","mistake":"The team before the meeting had eaten it.","id":"b103"},{"grammar":"Past perfect","difficulty":3,"prompt":"I didn't recognize the new score.","sentence":"The composer {had changed the ending} {before} {we} {saw the score}.","extra":[],"alternatives":[],"analysis":"The change came first: “had changed the ending”. “Before we saw the score” is the later event.","mistake":"The composer before we saw the score had changed the ending.","id":"b104"},{"grammar":"Past perfect","difficulty":2,"prompt":"The shuttle lot was empty.","sentence":"The last bus {had left} {before} {the concert} {ended}.","extra":[],"alternatives":[],"analysis":"Leaving happened before the concert ended, so the verb is “had left”. The “before” clause comes next.","mistake":"The last bus before the concert ended had left.","id":"b105"},{"grammar":"Past perfect","difficulty":3,"prompt":"Why was the sample unusable?","sentence":"The ice {had melted} {before} {the courier} {reached the lab}.","extra":[],"alternatives":[],"analysis":"Melting was the earlier event, so the sentence uses “had melted”. “Before the courier reached the lab” follows it.","mistake":"The ice before the courier reached the lab had melted.","id":"b106"},{"grammar":"Past perfect of have","difficulty":3,"prompt":"Was the research assistant new to the project?","sentence":"No. By the time the grant was renewed, she {had} {already} {had} {the same role for two years}.","extra":["has"],"alternatives":["No. By the time the grant was renewed, she {already} {had} {had} {the same role for two years}.","No. By the time the grant was renewed, she {had} {had} {the same role for two years} {already}."],"analysis":"The renewal is a past time, and the role began earlier, so the verb is the past perfect of “have”: had had. “Already” can follow the first had, come before both, or end the sentence. “Has” is present perfect and stays in the bank.","mistake":"No. By the time the grant was renewed, she has already had the same role for two years.","id":"b107"},{"grammar":"Past perfect of have","difficulty":3,"prompt":"Was he new to the captain's role?","sentence":"By the time the season ended, he {had} {already} {had} {that role for a year}.","extra":["has"],"alternatives":["By the time the season ended, he {already} {had} {had} {that role for a year}.","By the time the season ended, he {had} {had} {that role for a year} {already}."],"analysis":"“By the time the season ended” is the later past. “Had had” is the past perfect of “have”. “Already” may sit after the first had, before both hads, or at the end.","mistake":"By the time the season ended, he has already had that role for a year.","id":"b108"},{"grammar":"Past perfect of have","difficulty":2,"prompt":"Why did she still have a key?","sentence":"She {had had} {the same lab key} {for three semesters}.","extra":["had"],"alternatives":[],"analysis":"“Had had” is the past perfect of “have”. The thing she possessed, “the same lab key”, comes next, then “for three semesters”.","mistake":"She had the same lab key had for three semesters.","id":"b109"},{"grammar":"Past perfect of have","difficulty":2,"prompt":"The garden opened in June.","sentence":"The town {had had} {no rain} {for a month} {before the opening}.","extra":[],"alternatives":["The town {had had} {no rain} {before the opening} {for a month}."],"analysis":"“Had had” is the past perfect of “have”. “No rain” is the object. The time phrases may end with “before the opening” or with “for a month”.","mistake":"The town had had before the opening no rain for a month.","id":"b110"},{"grammar":"Past perfect of have","difficulty":2,"prompt":"I switched advisors last spring.","sentence":"I {had had} {the same advisor} {since my first year}.","extra":[],"alternatives":[],"analysis":"The past perfect “had had” shows the advising relationship started earlier and was still in place before the switch. “Since my first year” comes at the end.","mistake":"I since my first year had had the same advisor.","id":"b111"},{"grammar":"Past perfect of have","difficulty":3,"prompt":"The clinic looked unusually quiet.","sentence":"By noon, the clinic {had} {already} {had} {forty appointments}.","extra":["has"],"alternatives":["By noon, the clinic {already} {had} {had} {forty appointments}.","By noon, the clinic {had} {had} {forty appointments} {already}."],"analysis":"“By noon” is the later past moment. “Had had” is the past perfect of “have”, and “already” can follow the first had, come before both, or end the sentence.","mistake":"By noon, the clinic has already had forty appointments.","id":"b112"},{"grammar":"Past perfect of have","difficulty":2,"prompt":"Her violin sounded familiar.","sentence":"She {had had} {that violin} {since middle school}.","extra":[],"alternatives":[],"analysis":"“Had had” is the past perfect of “have”. “That violin” is the object, and “since middle school” ends the sentence.","mistake":"She since middle school had had that violin.","id":"b113"},{"grammar":"Past perfect of have","difficulty":3,"prompt":"The dorm kitchen was bare on Sunday.","sentence":"We {had had} {no groceries} {for two days} {before the delivery}.","extra":[],"alternatives":["We {had had} {no groceries} {before the delivery} {for two days}."],"analysis":"“Had had” is the past perfect of “have”, and “no groceries” is the object. Either time phrase may come last: “for two days before the delivery” or “before the delivery for two days”.","mistake":"We had had before the delivery no groceries for two days.","id":"b114"},{"grammar":"Conditional","difficulty":3,"prompt":"Could the team have entered the poster session?","sentence":"We {could have entered} {if} {we had reserved} {a spot before the deadline}.","extra":[],"alternatives":[],"analysis":"This is a past unreal condition. The result uses “could have entered”, and the “if” clause uses the past perfect “had reserved”.","mistake":"We could have entered if we would have reserved a spot before the deadline.","id":"b115"},{"grammar":"Conditional","difficulty":3,"prompt":"Why didn't the sensor trip the alarm?","sentence":"It {would have tripped} {if} {the battery} {had stayed charged}.","extra":[],"alternatives":[],"analysis":"The result clause uses “would have tripped”. The “if” clause uses past perfect, “had stayed charged”, because the battery did not stay charged.","mistake":"It would have tripped if the battery would have stayed charged.","id":"b116"},{"grammar":"Conditional","difficulty":2,"prompt":"The understudy never went on.","sentence":"She {would have performed} {if} {the lead} {had lost her voice}.","extra":[],"alternatives":[],"analysis":"“Would have performed” is the unreal result. “If the lead had lost her voice” is the past-perfect condition.","mistake":"She would have performed if the lead would have lost her voice.","id":"b117"},{"grammar":"Conditional","difficulty":3,"prompt":"We missed the last ferry.","sentence":"We {could have caught it} {if} {we had left} {ten minutes earlier}.","extra":[],"alternatives":[],"analysis":"“Could have caught it” is the missed result. The condition is past perfect: “if we had left ten minutes earlier”.","mistake":"We could have caught it if we would have left ten minutes earlier.","id":"b118"},{"grammar":"Conditional","difficulty":2,"prompt":"The grant application was incomplete.","sentence":"They {might have funded us} {if} {the budget page} {had been signed}.","extra":[],"alternatives":[],"analysis":"“Might have funded us” is the unreal result. “If the budget page had been signed” puts the condition in the past perfect.","mistake":"They might have funded us if the budget page would have been signed.","id":"b119"},{"grammar":"Conditional","difficulty":3,"prompt":"The dough never rose.","sentence":"It {would have risen} {if} {we had warmed} {the kitchen first}.","extra":[],"alternatives":[],"analysis":"The result is “would have risen”. The “if” clause uses “had warmed”, the past perfect, for the step that did not happen.","mistake":"It would have risen if we would have warmed the kitchen first.","id":"b120"},{"grammar":"Conditional","difficulty":2,"prompt":"Nobody noticed the wrong date.","sentence":"I {would have noticed} {if} {I had read} {the footer}.","extra":[],"alternatives":[],"analysis":"“Would have noticed” is the result that did not happen. “If I had read the footer” is the past-perfect condition.","mistake":"I would have noticed if I would have read the footer.","id":"b121"},{"grammar":"Conditional","difficulty":3,"prompt":"The seedlings wilted over the break.","sentence":"They {could have survived} {if} {someone had opened} {the roof vent}.","extra":[],"alternatives":[],"analysis":"“Could have survived” is the unreal result. “If someone had opened the roof vent” uses the past perfect for the missing action.","mistake":"They could have survived if someone would have opened the roof vent.","id":"b122"},{"grammar":"Relative clause","difficulty":2,"prompt":"The syllabus says calculators that store text are banned.","sentence":"Under the new policy, you may use {any calculator} {that} {does not store text}.","extra":["which stores text"],"alternatives":[],"analysis":"“That” opens the relative clause and follows “any calculator”. The clause has to say “does not store text” because those calculators are banned. “Which stores text” is the extra chunk.","mistake":"Under the new policy, you may use any calculator which stores text.","id":"b123"},{"grammar":"Relative clause","difficulty":2,"prompt":"Which laptop can I borrow?","sentence":"You may borrow {the laptop} {that} {has the statistics program}.","extra":["which"],"alternatives":[],"analysis":"“That” comes right after “the laptop” and starts the clause “has the statistics program”.","mistake":"You may borrow that the laptop has the statistics program.","id":"b124"},{"grammar":"Relative clause","difficulty":2,"prompt":"I need the recording from Tuesday.","sentence":"Please send {the file} {that} {contains the Tuesday rehearsal}.","extra":[],"alternatives":[],"analysis":"The relative clause follows the noun it describes: “the file that contains the Tuesday rehearsal”.","mistake":"Please send that the file contains the Tuesday rehearsal.","id":"b125"},{"grammar":"Relative clause","difficulty":3,"prompt":"The clinic wants the students with fevers to stay home.","sentence":"Tell {anyone} {who} {has a fever} {to stay home}.","extra":[],"alternatives":["Tell {anyone} {to stay home} {who} {has a fever}."],"analysis":"“Who has a fever” describes “anyone”. That clause usually follows “anyone” immediately. It can also follow the instruction: “Tell anyone to stay home who has a fever”.","mistake":"Tell who anyone has a fever to stay home.","id":"b126"},{"grammar":"Relative clause","difficulty":2,"prompt":"Which article should I read first?","sentence":"Start with {the article} {that} {explains the method}.","extra":[],"alternatives":[],"analysis":"“That explains the method” is a relative clause, so it follows “the article”.","mistake":"Start with that the article explains the method.","id":"b127"},{"grammar":"Relative clause","difficulty":3,"prompt":"The spare key is missing.","sentence":"Look for {the envelope} {that} {says spare key} {on the front}.","extra":[],"alternatives":[],"analysis":"“That says spare key” describes “the envelope” and comes right after it. “On the front” tells where the words are.","mistake":"Look for that the envelope says spare key on the front.","id":"b128"},{"grammar":"Relative clause","difficulty":2,"prompt":"I don't know which bus is ours.","sentence":"Take {the bus} {that} {stops at the museum}.","extra":[],"alternatives":[],"analysis":"“That stops at the museum” identifies “the bus”, so the clause follows the noun.","mistake":"Take that the bus stops at the museum.","id":"b129"},{"grammar":"Relative clause","difficulty":3,"prompt":"The choir needs stronger readers.","sentence":"Choose {singers} {who} {can hold} {a harmony part}.","extra":[],"alternatives":[],"analysis":"“Who” follows “singers”. “Can hold a harmony part” is the relative clause in statement order.","mistake":"Choose who singers can hold a harmony part.","id":"b130"},{"grammar":"Relative clause","difficulty":2,"prompt":"Which map is current?","sentence":"Use {the map} {that} {shows the new trail}.","extra":[],"alternatives":[],"analysis":"The relative clause “that shows the new trail” comes immediately after “the map”.","mistake":"Use that the map shows the new trail.","id":"b131"},{"grammar":"Relative clause","difficulty":3,"prompt":"Some volunteers have not been trained.","sentence":"Send {the volunteers} {who} {finished training} {to the front table}.","extra":[],"alternatives":["Send {the volunteers} {to the front table} {who} {finished training}."],"analysis":"“Who finished training” describes “the volunteers”. The clause can sit right after that noun, or after the destination in “Send the volunteers to the front table who finished training”.","mistake":"Send who the volunteers finished training to the front table.","id":"b132"},{"grammar":"Relative clause","difficulty":2,"prompt":"The library has two editions.","sentence":"Check out {the edition} {that} {includes the index}.","extra":[],"alternatives":[],"analysis":"“That includes the index” is the relative clause, so it follows “the edition”.","mistake":"Check out that the edition includes the index.","id":"b133"},{"grammar":"Relative clause","difficulty":3,"prompt":"A few lockers are broken.","sentence":"Avoid {any locker} {that} {will not latch} {on the first try}.","extra":[],"alternatives":["Avoid {any locker} {that} {on the first try} {will not latch}."],"analysis":"“That” follows “any locker”. “On the first try” can end the clause or come right after “that”, before “will not latch”.","mistake":"Avoid that any locker will not latch on the first try.","id":"b134"},{"grammar":"Comparative","difficulty":2,"prompt":"How did the second experiment compare with the first?","sentence":"The second trial {produced} {cleaner data} {than} {the first one did}.","extra":[],"alternatives":[],"analysis":"“Produced” is followed by its object, “cleaner data”. The comparison “than the first one did” comes after that object.","mistake":"The second trial produced than the first one did cleaner data.","id":"b135"},{"grammar":"Comparative","difficulty":2,"prompt":"Which route is better in the rain?","sentence":"The indoor route {is} {safer} {than} {the hill path}.","extra":[],"alternatives":[],"analysis":"The comparative “safer” comes after “is” and is followed by “than the hill path”.","mistake":"The indoor route is than the hill path safer.","id":"b136"},{"grammar":"Comparative","difficulty":1,"prompt":"Did the new filter help?","sentence":"The new filter {traps} {more dust} {than} {the old one}.","extra":[],"alternatives":[],"analysis":"“More dust” is the object of “traps”. “Than the old one” follows that object.","mistake":"The new filter traps than the old one more dust.","id":"b137"},{"grammar":"Comparative","difficulty":2,"prompt":"How was the second draft?","sentence":"The second draft {reads} {more clearly} {than} {the first one did}.","extra":[],"alternatives":[],"analysis":"“More clearly” modifies “reads” and comes before “than the first one did”.","mistake":"The second draft reads than the first one did more clearly.","id":"b138"},{"grammar":"Comparative","difficulty":2,"prompt":"Was the evening show crowded?","sentence":"The evening show {drew} {a larger audience} {than} {the matinee}.","extra":[],"alternatives":[],"analysis":"“A larger audience” is the object. “Than the matinee” completes the comparison after the object.","mistake":"The evening show drew than the matinee a larger audience.","id":"b139"},{"grammar":"Comparative","difficulty":3,"prompt":"Did the review session help?","sentence":"Students who came {scored} {higher} {than} {the students who skipped it}.","extra":[],"alternatives":[],"analysis":"The subject is already “Students who came”. “Scored higher” is the comparison, and “than” introduces the other group.","mistake":"Students who came higher scored than the students who skipped it.","id":"b140"},{"grammar":"Comparative","difficulty":2,"prompt":"Which glue held?","sentence":"This glue {held} {longer} {than} {the school glue}.","extra":[],"alternatives":[],"analysis":"“Longer” follows “held”, and “than the school glue” finishes the comparison.","mistake":"This glue held than the school glue longer.","id":"b141"},{"grammar":"Comparative","difficulty":1,"prompt":"Is the new shuttle faster?","sentence":"The new shuttle {arrives} {earlier} {than} {the old bus}.","extra":[],"alternatives":[],"analysis":"“Earlier” comes after “arrives”, and “than the old bus” follows “earlier”.","mistake":"The new shuttle arrives than the old bus earlier.","id":"b142"},{"grammar":"Comparative","difficulty":3,"prompt":"How did the repaired violin sound?","sentence":"It {sounded} {warmer} {than} {it had before the repair}.","extra":[],"alternatives":[],"analysis":"“Warmer” follows “sounded”. “Than it had before the repair” uses the past perfect because the earlier sound came before the repair.","mistake":"It sounded than it had before the repair warmer.","id":"b143"},{"grammar":"Comparative","difficulty":2,"prompt":"Was the revised chart easier?","sentence":"The revised chart {is} {easier to read} {than} {the original}.","extra":[],"alternatives":[],"analysis":"“Easier to read” comes after “is”. “Than the original” completes the comparison.","mistake":"The revised chart is than the original easier to read.","id":"b144"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where should I leave the camera equipment?","sentence":"Leave it on {the glass table} next to {the lab technician} in {the conference room}.","extra":[],"alternatives":[],"analysis":"The places stack from the surface, to the person, to the room. “On” takes the table, “next to” takes the lab technician, and “in” takes the conference room.","mistake":"Leave it on the conference room next to the lab technician in the glass table.","id":"b145"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where does the microscope go?","sentence":"Leave it on {the side bench} next to {the teaching assistant} in {the wet lab}.","extra":[],"alternatives":[],"analysis":"“On” needs the bench, “next to” needs the person, and “in” needs the wet lab. That order stacks the surface, the person, and the room.","mistake":"Leave it on the wet lab next to the teaching assistant in the side bench.","id":"b146"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where should I put the violin?","sentence":"Set it on {the padded chair} next to {the accompanist} in {the practice room}.","extra":[],"alternatives":[],"analysis":"The violin goes on a surface, the padded chair. “Next to the accompanist” adds the person, and “in the practice room” names the room.","mistake":"Set it on the practice room next to the accompanist in the padded chair.","id":"b147"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where is the spare mouthpiece?","sentence":"It is on {the music stand} next to {the band director} in {the rehearsal hall}.","extra":[],"alternatives":[],"analysis":"“On the music stand” is the surface. “Next to the band director” is the person beside it, and “in the rehearsal hall” is the room.","mistake":"It is on the rehearsal hall next to the band director in the music stand.","id":"b148"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where did you leave the soil trays?","sentence":"They are on {the metal cart} next to {the greenhouse manager} in {the potting room}.","extra":[],"alternatives":[],"analysis":"“On” takes the cart, “next to” takes the manager, and “in” takes the potting room.","mistake":"They are on the potting room next to the greenhouse manager in the metal cart.","id":"b149"},{"grammar":"Place phrase","difficulty":3,"prompt":"Where can I collect the equipment cage key?","sentence":"Pick it up from {the equipment cage} on {the third floor} of {the engineering building}.","extra":[],"alternatives":[],"analysis":"“From the equipment cage” is the place you collect it. “On the third floor of the engineering building” then locates that cage.","mistake":"Pick it up from the engineering building on the equipment cage of the third floor.","id":"b150"},{"grammar":"Place phrase","difficulty":3,"prompt":"Where is the archived score?","sentence":"Get it from {the score library} on {the second floor} of {the music building}.","extra":[],"alternatives":[],"analysis":"You get it “from the score library”. “On the second floor of the music building” tells where that library is.","mistake":"Get it from the music building on the score library of the second floor.","id":"b151"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where should the costumes wait?","sentence":"Hang them on {the rolling rack} next to {the stage manager} in {the wings}.","extra":[],"alternatives":[],"analysis":"“On the rolling rack” is the surface. “Next to the stage manager” is the person, and “in the wings” is the place.","mistake":"Hang them on the wings next to the stage manager in the rolling rack.","id":"b152"},{"grammar":"Place phrase","difficulty":3,"prompt":"I can't find the field journals.","sentence":"They are on {the bottom shelf} next to {the archivist} in {the map room}.","extra":[],"alternatives":[],"analysis":"“On” takes the shelf, “next to” takes the archivist, and “in” takes the map room. The places stack from the surface, to the person, to the room.","mistake":"They are on the map room next to the archivist in the bottom shelf.","id":"b153"},{"grammar":"Place phrase","difficulty":2,"prompt":"Where do finished ceramics dry?","sentence":"Leave them on {the drying shelf} next to {the kiln tech} in {the studio}.","extra":[],"alternatives":[],"analysis":"“On the drying shelf” is the surface. “Next to the kiln tech” is the person beside it, and “in the studio” is the room.","mistake":"Leave them on the studio next to the kiln tech in the drying shelf.","id":"b154"},{"grammar":"Level or title","difficulty":3,"prompt":"Which biology class did the placement test put you in?","sentence":"It put me in {Level 2 of the Honors Biology sequence}, {which is higher} {than Level 1}.","extra":[],"alternatives":[],"analysis":"The class name starts with the level: “Level 2 of the Honors Biology sequence”. The relative clause follows that name, and “than” comes right after “higher”.","mistake":"It put me in which is higher than Level 1 Level 2 of the Honors Biology sequence.","id":"b155"},{"grammar":"Level or title","difficulty":2,"prompt":"What does the certificate call the new rank?","sentence":"The certificate names her {a Certified Peer Tutor} {at Level 2} {in the learning center}.","extra":[],"alternatives":["The certificate names her {a Certified Peer Tutor} {in the learning center} {at Level 2}."],"analysis":"The title “a Certified Peer Tutor” comes first. “At Level 2” is the rank, and “in the learning center” is the place. The rank and the place can switch after the title.","mistake":"The certificate names her at Level 2 a Certified Peer Tutor in the learning center.","id":"b156"},{"grammar":"Level or title","difficulty":3,"prompt":"Which reading class is that?","sentence":"The program lists him as {Level B} {in the reading course}, {which is the advanced section}.","extra":[],"alternatives":[],"analysis":"The level label “Level B” comes first. “In the reading course” names the course, and the which-clause explains that this level is the advanced section.","mistake":"The program lists him as in the reading course Level B, which is the advanced section.","id":"b157"},{"grammar":"Level or title","difficulty":2,"prompt":"What is her job on the debate team?","sentence":"She was named {captain of the debate team} {for the spring season} {by a unanimous vote}.","extra":[],"alternatives":["She was named {captain of the debate team} {by a unanimous vote} {for the spring season}."],"analysis":"The title is “captain of the debate team”. After the title, “for the spring season” and “by a unanimous vote” can come in either order.","mistake":"She was named for the spring season captain of the debate team by a unanimous vote.","id":"b158"},{"grammar":"Level or title","difficulty":2,"prompt":"Which ropes-course group is she in?","sentence":"She qualified as {a Level 3 guide} {for the campus ropes course} {last April}.","extra":[],"alternatives":["She qualified as {a Level 3 guide} {last April} {for the campus ropes course}."],"analysis":"The rank “a Level 3 guide” comes right after “as”. “Last April” can follow the course name or come before “for the campus ropes course”.","mistake":"She qualified as for the campus ropes course a Level 3 guide last April.","id":"b159"},{"grammar":"Level or title","difficulty":3,"prompt":"Where is he sitting in the orchestra?","sentence":"He was seated as {first chair of the cello section} {after the audition} {on Saturday}.","extra":["chair"],"alternatives":["He was seated as {first chair of the cello section} {on Saturday} {after the audition}."],"analysis":"The title is “first chair of the cello section”. The two time phrases can end with “on Saturday” or with “after the audition”.","mistake":"He was seated as after the audition first chair of the cello section on Saturday.","id":"b160"},{"grammar":"Level or title","difficulty":2,"prompt":"What level is the afternoon class?","sentence":"I enrolled in {Level 4} {of the academic writing course} {this term}.","extra":[],"alternatives":[],"analysis":"The class name starts with the level: “Level 4 of the academic writing course”. “This term” comes after that name.","mistake":"I enrolled in of the academic writing course Level 4 this term.","id":"b161"},{"grammar":"Level or title","difficulty":3,"prompt":"Who is leading the newsroom this term?","sentence":"The newsroom chose {her} {as editor in chief} {of the campus paper}.","extra":[],"alternatives":[],"analysis":"“Chose her” puts the person right after the verb. The title follows “as”, and “of the campus paper” names which paper.","mistake":"The newsroom chose as editor in chief her of the campus paper.","id":"b162"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Do first-year students ever get a solo?","sentence":"Rarely {do} {first-year students} {get a solo}.","extra":[],"alternatives":[],"analysis":"“Rarely” at the start puts the auxiliary before the subject: “do first-year students”. The main verb “get a solo” follows.","mistake":"Rarely first-year students do get a solo.","id":"b163"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Does the archive allow pens?","sentence":"Never {do} {readers} {bring pens near the maps}.","extra":[],"alternatives":[],"analysis":"“Never” at the start puts “do” before the subject “readers”. The rest of the verb phrase stays together after the subject.","mistake":"Never readers do bring pens near the maps.","id":"b164"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Is the studio usually this quiet?","sentence":"Seldom {is} {the studio} {this quiet} {on a Friday}.","extra":[],"alternatives":["Seldom {is} {the studio} {on a Friday} {this quiet}."],"analysis":"After “Seldom”, “is” comes before the subject “the studio”. “On a Friday” can follow “this quiet” or come before it.","mistake":"Seldom the studio is this quiet on a Friday.","id":"b165"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Did anyone expect that score?","sentence":"Little {did} {we} {expect} {such a high score}.","extra":[],"alternatives":[],"analysis":"“Little” at the start inverts the auxiliary and the subject: “did we expect”. “Such a high score” is the object.","mistake":"Little we did expect such a high score.","id":"b166"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Has the team ever lost a home final?","sentence":"Not once {has} {the team} {lost} {a home final}.","extra":[],"alternatives":[],"analysis":"“Not once” is followed by inversion: “has the team lost”. “A home final” is the object of “lost”.","mistake":"Not once the team has lost a home final.","id":"b167"},{"grammar":"Negative inversion","difficulty":3,"prompt":"Do visitors enter through the loading dock?","sentence":"Only then {may} {visitors} {enter} {through the side door}.","extra":[],"alternatives":[],"analysis":"“Only then” pushes the auxiliary before the subject: “may visitors enter”. “Through the side door” is the place.","mistake":"Only then visitors may enter through the side door.","id":"b168"},{"grammar":"Passive","difficulty":2,"prompt":"Who printed the posters?","sentence":"The posters were {printed} {by the students} {who run the design club}.","extra":[],"alternatives":[],"analysis":"“Were” is already in the sentence, so “printed” comes next. “By the students” names the doer, and “who run the design club” describes those students.","mistake":"The posters were by the students printed who run the design club.","id":"b169"},{"grammar":"Passive","difficulty":2,"prompt":"Has the safety talk been scheduled?","sentence":"The talk was {scheduled} {by the clinic} {for Thursday morning}.","extra":[],"alternatives":["The talk was {scheduled} {for Thursday morning} {by the clinic}."],"analysis":"After “was”, the participle is “scheduled”. “By the clinic” and “for Thursday morning” can follow it in either order.","mistake":"The talk was by the clinic scheduled for Thursday morning.","id":"b170"},{"grammar":"Passive","difficulty":2,"prompt":"Where did the samples go?","sentence":"The samples were {sent} {to the city lab} {on Monday}.","extra":[],"alternatives":["The samples were {sent} {on Monday} {to the city lab}."],"analysis":"“Were sent” is the passive. “To the city lab” and “on Monday” can follow it in either order.","mistake":"The samples were to the city lab sent on Monday.","id":"b171"},{"grammar":"Passive","difficulty":3,"prompt":"Why is the score different?","sentence":"The ending was {rewritten} {by the composer} {after the premiere}.","extra":[],"alternatives":["The ending was {rewritten} {after the premiere} {by the composer}."],"analysis":"“Rewritten” follows “was”. The doer “by the composer” and the time “after the premiere” can come in either order.","mistake":"The ending was by the composer rewritten after the premiere.","id":"b172"},{"grammar":"Passive","difficulty":2,"prompt":"Can we use the new survey?","sentence":"The survey was {approved} {by the ethics board} {last week}.","extra":[],"alternatives":["The survey was {approved} {last week} {by the ethics board}."],"analysis":"“Approved” follows “was”. “By the ethics board” and “last week” can follow the participle in either order.","mistake":"The survey was by the ethics board approved last week.","id":"b173"},{"grammar":"Passive","difficulty":2,"prompt":"Who chose the photos?","sentence":"The photos were {chosen} {by the editor} {for the front page}.","extra":[],"alternatives":["The photos were {chosen} {for the front page} {by the editor}."],"analysis":"“Chosen” completes the passive. “By the editor” and “for the front page” can follow it in either order.","mistake":"The photos were by the editor chosen for the front page.","id":"b174"},{"grammar":"Passive","difficulty":3,"prompt":"The old benches are gone.","sentence":"They were {removed} {by the grounds crew} {over the weekend}.","extra":[],"alternatives":["They were {removed} {over the weekend} {by the grounds crew}."],"analysis":"“Removed” completes the passive. “By the grounds crew” and “over the weekend” can follow it in either order.","mistake":"They were by the grounds crew removed over the weekend.","id":"b175"},{"grammar":"Passive","difficulty":2,"prompt":"Did anyone check the citations?","sentence":"The citations were {checked} {by two editors} {before publication}.","extra":[],"alternatives":["The citations were {checked} {before publication} {by two editors}."],"analysis":"“Checked” completes the passive. “By two editors” and “before publication” can follow it in either order.","mistake":"The citations were by two editors checked before publication.","id":"b176"},{"grammar":"Passive","difficulty":3,"prompt":"The mural looks finished.","sentence":"It was {painted} {by the art club} {during spring break}.","extra":[],"alternatives":["It was {painted} {during spring break} {by the art club}."],"analysis":"“Painted” completes the passive. “By the art club” and “during spring break” can follow it in either order.","mistake":"It was by the art club painted during spring break.","id":"b177"},{"grammar":"Passive","difficulty":2,"prompt":"Why was the room reset?","sentence":"The room was {reset} {by the stage crew} {after the concert}.","extra":[],"alternatives":["The room was {reset} {after the concert} {by the stage crew}."],"analysis":"“Reset” completes the passive. “By the stage crew” and “after the concert” can follow it in either order.","mistake":"The room was by the stage crew reset after the concert.","id":"b178"},{"grammar":"Reported speech","difficulty":2,"prompt":"What did the instructor announce?","sentence":"She told us that {the Friday quiz} {had been moved} {to Monday morning}.","extra":[],"alternatives":[],"analysis":"“That” is already in the sentence. The subject “the Friday quiz” comes before the past perfect “had been moved”, and “to Monday morning” is the new time.","mistake":"She told us that had been moved the Friday quiz to Monday morning.","id":"b179"},{"grammar":"Reported speech","difficulty":2,"prompt":"What did the coach say about Saturday?","sentence":"He said that {the scrimmage} {would start} {at nine}.","extra":[],"alternatives":[],"analysis":"After “that”, the subject “the scrimmage” comes before “would start”. “At nine” is the time.","mistake":"He said that would start the scrimmage at nine.","id":"b180"},{"grammar":"Reported speech","difficulty":2,"prompt":"Did the librarian explain the fine?","sentence":"She explained that {the fine} {had doubled} {after thirty days}.","extra":[],"alternatives":[],"analysis":"“That the fine had doubled” puts the subject before the past perfect. “After thirty days” tells when the fine changed.","mistake":"She explained that had doubled the fine after thirty days.","id":"b181"},{"grammar":"Reported speech","difficulty":3,"prompt":"What did the director decide?","sentence":"She decided that {the understudy} {would sing} {the second performance}.","extra":[],"alternatives":[],"analysis":"In reported speech, “that” is followed by statement order: “the understudy would sing the second performance”.","mistake":"She decided that would sing the understudy the second performance.","id":"b182"},{"grammar":"Reported speech","difficulty":2,"prompt":"Why is the lab closed?","sentence":"A sign says that {the lab} {will reopen} {on Wednesday}.","extra":[],"alternatives":[],"analysis":"“That the lab will reopen” keeps the subject before the verb. “On Wednesday” is the day.","mistake":"A sign says that will reopen the lab on Wednesday.","id":"b183"},{"grammar":"Reported speech","difficulty":2,"prompt":"What did your advisor recommend?","sentence":"She recommended that {I} {submit the draft} {before Friday}.","extra":[],"alternatives":[],"analysis":"After “that”, the subject “I” comes before “submit the draft”. “Before Friday” is the deadline.","mistake":"She recommended that submit the draft I before Friday.","id":"b184"},{"grammar":"Reported speech","difficulty":3,"prompt":"Did anyone confirm the room?","sentence":"The email said that {our group} {had been assigned} {Room 214}.","extra":[],"alternatives":[],"analysis":"“That our group had been assigned” uses statement order and the past perfect passive. “Room 214” is the object.","mistake":"The email said that had been assigned our group Room 214.","id":"b185"},{"grammar":"Reported speech","difficulty":2,"prompt":"What did the judge tell the team?","sentence":"The judge said that {the clocks} {would start} {together}.","extra":[],"alternatives":[],"analysis":"After “that”, “the clocks” is the subject of “would start”. “Together” completes the verb.","mistake":"The judge said that would start the clocks together.","id":"b186"},{"grammar":"Gerund","difficulty":2,"prompt":"The noon workshop conflicts with my lab.","sentence":"The advisor {suggested} {joining} {the noon workshop} {instead of the evening one}.","extra":[],"alternatives":[],"analysis":"“Suggest” is followed by a gerund, “joining”. The object “the noon workshop” comes before “instead of the evening one”.","mistake":"The advisor suggested the noon workshop joining instead of the evening one.","id":"b187"},{"grammar":"Gerund","difficulty":1,"prompt":"I still owe a methods section.","sentence":"She {finished} {writing} {the methods section} {before lunch}.","extra":[],"alternatives":["She {finished} {before lunch} {writing} {the methods section}."],"analysis":"“Finish” takes the gerund “writing the methods section”. “Before lunch” can end the sentence or come right after “finished”.","mistake":"She finished the methods section writing before lunch.","id":"b188"},{"grammar":"Gerund","difficulty":2,"prompt":"The stairs are icy.","sentence":"Please {avoid} {using} {the north stairs} {until noon}.","extra":[],"alternatives":[],"analysis":"“Avoid” is followed by the gerund “using”. “The north stairs” is the object, and “until noon” is the time.","mistake":"Please avoid the north stairs using until noon.","id":"b189"},{"grammar":"Gerund","difficulty":2,"prompt":"I need a quiet place to practice.","sentence":"She {enjoys} {practicing} {in the old gym} {after classes}.","extra":[],"alternatives":["She {enjoys} {practicing} {after classes} {in the old gym}."],"analysis":"“Enjoy” takes the gerund “practicing”. “In the old gym” and “after classes” can follow it in either order.","mistake":"She enjoys in the old gym practicing after classes.","id":"b190"},{"grammar":"Gerund","difficulty":2,"prompt":"Should I show this draft to the whole group?","sentence":"He {recommended} {sharing} {the draft} {with the group}.","extra":[],"alternatives":[],"analysis":"“Recommend” is followed by the gerund “sharing”. “The draft” is the object, and “with the group” says who sees it.","mistake":"He recommended the draft sharing with the group.","id":"b191"},{"grammar":"Gerund","difficulty":1,"prompt":"The early bus is crowded.","sentence":"I {don't mind} {taking} {the later bus}.","extra":[],"alternatives":[],"analysis":"“Don't mind” is followed by the gerund “taking”. “The later bus” is the object.","mistake":"I don't mind the later bus taking.","id":"b192"},{"grammar":"Gerund","difficulty":3,"prompt":"The citation software keeps crashing.","sentence":"Consider {checking} {the source list} {by hand} {this time}.","extra":[],"alternatives":["Consider {checking} {the source list} {this time} {by hand}."],"analysis":"“Consider” takes the gerund “checking the source list”. “By hand” and “this time” can follow that object in either order.","mistake":"Consider the source list checking by hand this time.","id":"b193"},{"grammar":"Gerund","difficulty":2,"prompt":"My lab partner wants to split the work.","sentence":"We {discussed} {dividing} {the analysis} {into two parts}.","extra":[],"alternatives":[],"analysis":"“Discuss” can be followed by a gerund. “Dividing the analysis” is that phrase, and “into two parts” completes it.","mistake":"We discussed the analysis dividing into two parts.","id":"b194"},{"grammar":"Concession","difficulty":2,"prompt":"Did the rain cancel the trial?","sentence":"We {finished the model} {even though} {the replacement part} {arrived late}.","extra":[],"alternatives":[],"analysis":"The result comes first: “finished the model”. “Even though” introduces the difficulty, and “the replacement part arrived late” is that clause.","mistake":"We even though the replacement part arrived late finished the model.","id":"b195"},{"grammar":"Concession","difficulty":2,"prompt":"The room was noisy.","sentence":"She {kept recording} {although} {the vent} {rattled the whole time}.","extra":[],"alternatives":[],"analysis":"“Kept recording” is the main action. “Although the vent rattled the whole time” is the concession and follows it.","mistake":"She although the vent rattled the whole time kept recording.","id":"b196"},{"grammar":"Concession","difficulty":2,"prompt":"Was the data complete?","sentence":"They {published the note} {even though} {one table} {was still missing}.","extra":[],"alternatives":[],"analysis":"The main clause is “published the note”. “Even though one table was still missing” gives the concession.","mistake":"They even though one table was still missing published the note.","id":"b197"},{"grammar":"Concession","difficulty":3,"prompt":"The hike was longer than planned.","sentence":"The group {reached the ridge} {although} {the trail} {was poorly marked}.","extra":[],"alternatives":[],"analysis":"“Reached the ridge” is the result. “Although the trail was poorly marked” is the concession clause.","mistake":"The group although the trail was poorly marked reached the ridge.","id":"b198"},{"grammar":"Concession","difficulty":2,"prompt":"I heard the solo was difficult.","sentence":"He {sang the solo} {even though} {he} {had a cold}.","extra":[],"alternatives":[],"analysis":"The main action is “sang the solo”. “Even though he had a cold” explains the difficulty and comes after it.","mistake":"He even though he had a cold sang the solo.","id":"b199"},{"grammar":"Concession","difficulty":2,"prompt":"Did the power cut stop the show?","sentence":"The show {continued} {although} {the lobby lights} {went out}.","extra":[],"alternatives":[],"analysis":"“Continued” is the main verb. “Although the lobby lights went out” is the concession and follows it.","mistake":"The show although the lobby lights went out continued.","id":"b200"},{"grammar":"Concession","difficulty":3,"prompt":"Was the review fair?","sentence":"She {accepted the critique} {even though} {she disagreed} {with one point}.","extra":[],"alternatives":[],"analysis":"“Accepted the critique” is the main clause. “Even though she disagreed with one point” is the concession.","mistake":"She even though she disagreed with one point accepted the critique.","id":"b201"},{"grammar":"Concession","difficulty":2,"prompt":"The bus was late.","sentence":"We {made the ferry} {although} {the bus} {left campus late}.","extra":[],"alternatives":[],"analysis":"“Made the ferry” is the result. “Although the bus left campus late” is the concession clause.","mistake":"We although the bus left campus late made the ferry.","id":"b202"},{"grammar":"So that","difficulty":2,"prompt":"Why did you bring a second notebook?","sentence":"The lecture {was so detailed} {that} {we needed} {a second notebook}.","extra":[],"alternatives":[],"analysis":"“So detailed” is followed by “that”. The result clause is “we needed a second notebook”, with the subject before the verb.","mistake":"The lecture was so detailed we needed that a second notebook.","id":"b203"},{"grammar":"So that","difficulty":2,"prompt":"The hallway was blocked.","sentence":"The box {was so heavy} {that} {two people} {had to lift it}.","extra":[],"alternatives":[],"analysis":"“So heavy that” introduces the result. “Two people had to lift it” keeps the subject before the verb.","mistake":"The box was so heavy two people that had to lift it.","id":"b204"},{"grammar":"So that","difficulty":1,"prompt":"Why is the caption so long?","sentence":"The figure {is so complex} {that} {the caption} {needs three lines}.","extra":[],"alternatives":[],"analysis":"“So complex” is followed by “that”. Then “the caption needs three lines” is ordinary statement order.","mistake":"The figure is so complex the caption that needs three lines.","id":"b205"},{"grammar":"So that","difficulty":3,"prompt":"Did anyone else hear the alarm?","sentence":"The alarm {was so faint} {that} {only the front row} {heard it}.","extra":[],"alternatives":[],"analysis":"“So faint that” leads to the result. “Only the front row heard it” puts the subject before the verb.","mistake":"The alarm was so faint only the front row that heard it.","id":"b206"},{"grammar":"So that","difficulty":2,"prompt":"Why did the dough fail?","sentence":"The kitchen {was so cold} {that} {the dough} {never rose}.","extra":[],"alternatives":[],"analysis":"“So cold that” introduces the result clause “the dough never rose”.","mistake":"The kitchen was so cold the dough that never rose.","id":"b207"},{"grammar":"So that","difficulty":3,"prompt":"The new score is hard to sight-read.","sentence":"The rhythm {is so irregular} {that} {the choir} {needs another rehearsal}.","extra":[],"alternatives":[],"analysis":"“So irregular” is followed by “that”. “The choir needs another rehearsal” is the result, in statement order.","mistake":"The rhythm is so irregular the choir that needs another rehearsal.","id":"b208"},{"grammar":"Participle","difficulty":2,"prompt":"Why did you start before dinner?","sentence":"{Hoping to finish early}, we {started the analysis} {before dinner}.","extra":[],"alternatives":[],"analysis":"The participle phrase “Hoping to finish early” opens the sentence and is followed by a comma. The main clause is “we started the analysis before dinner”.","mistake":"Before dinner, we started the analysis Hoping to finish early.","id":"b209"},{"grammar":"Participle","difficulty":2,"prompt":"The maps were still in their tubes.","sentence":"{Working in gloves}, she {unrolled the map} {on the wide table}.","extra":[],"alternatives":[],"analysis":"“Working in gloves” is the opening participle phrase. The main clause “she unrolled the map on the wide table” follows it.","mistake":"On the wide table, she unrolled the map Working in gloves.","id":"b210"},{"grammar":"Participle","difficulty":3,"prompt":"You left in the middle of the talk.","sentence":"{Hearing the fire alarm}, we {left the hall} {by the side door}.","extra":[],"alternatives":[],"analysis":"The participle “Hearing the fire alarm” comes first and gives the reason. Then “we left the hall by the side door” is the main clause.","mistake":"By the side door, we left the hall Hearing the fire alarm.","id":"b211"},{"grammar":"Participle","difficulty":2,"prompt":"The samples were still warm.","sentence":"{Using tongs}, he {moved the beaker} {onto the pad}.","extra":[],"alternatives":[],"analysis":"“Using tongs” is the opening participle. The main clause is “he moved the beaker onto the pad”.","mistake":"Onto the pad, he moved the beaker Using tongs.","id":"b212"},{"grammar":"Participle","difficulty":3,"prompt":"The score had a new ending.","sentence":"{Surprised by the ending}, the audience {stayed seated} {for a moment}.","extra":[],"alternatives":[],"analysis":"The participle phrase comes first: “Surprised by the ending”. The main clause is “the audience stayed seated for a moment”.","mistake":"For a moment, the audience stayed seated Surprised by the ending.","id":"b213"},{"grammar":"Participle","difficulty":2,"prompt":"Who carried the banners?","sentence":"{Standing on the steps}, they {held the banners} {above the crowd}.","extra":[],"alternatives":[],"analysis":"“Standing on the steps” opens the sentence. “They held the banners above the crowd” is the main clause.","mistake":"Above the crowd, they held the banners Standing on the steps.","id":"b214"},{"grammar":"Preposition","difficulty":2,"prompt":"The archivist looked upset.","sentence":"She {apologized} {to the archivist} {for the damaged map}.","extra":[],"alternatives":["She {apologized} {for the damaged map} {to the archivist}."],"analysis":"“Apologize to” names the person, and “apologize for” names the reason. Those two phrases can come in either order after the verb.","mistake":"She apologized the damaged map to the archivist.","id":"b215"},{"grammar":"Preposition","difficulty":2,"prompt":"I argued with the referee.","sentence":"He {argued} {with the referee} {about the clock}.","extra":[],"alternatives":["He {argued} {about the clock} {with the referee}."],"analysis":"“Argue with” names the person, and “argue about” names the topic. Either phrase may follow the verb first.","mistake":"He argued the clock with the referee.","id":"b216"},{"grammar":"Preposition","difficulty":1,"prompt":"The clinic sent a reminder.","sentence":"She {applied} {for the scholarship} {in March}.","extra":[],"alternatives":["She {applied} {in March} {for the scholarship}."],"analysis":"“Apply for” names the award. “In March” is the time and can follow the award or come before it.","mistake":"She applied the scholarship for in March.","id":"b217"},{"grammar":"Preposition","difficulty":2,"prompt":"Where should I put my name?","sentence":"Write {your name} {on the cover} {in ink}.","extra":[],"alternatives":["Write {your name} {in ink} {on the cover}."],"analysis":"The object “your name” follows “Write”. “On the cover” is the place, and “in ink” is the means. Those two phrases can switch.","mistake":"Write on the cover your name in ink.","id":"b218"},{"grammar":"Preposition","difficulty":2,"prompt":"The club needs a faculty sponsor.","sentence":"We {asked} {the professor} {for a signature}.","extra":[],"alternatives":[],"analysis":"“Asked the professor” puts the person after the verb. “For a signature” is what you asked for.","mistake":"We asked for a signature the professor.","id":"b219"},{"grammar":"Preposition","difficulty":2,"prompt":"I can't open the shared drive.","sentence":"This folder {belongs} {to the lab} {on the third floor}.","extra":[],"alternatives":[],"analysis":"“Belongs to the lab” names the owner. “On the third floor” locates that lab and comes after it.","mistake":"This folder belongs on the third floor to the lab.","id":"b220"},{"grammar":"Preposition","difficulty":3,"prompt":"How do I cite a lecture?","sentence":"Refer {to the lecture} {by the speaker's name} {and the date}.","extra":[],"alternatives":[],"analysis":"“Refer to” introduces the source. “By the speaker's name and the date” tells how to identify it.","mistake":"Refer by the speaker's name to the lecture and the date.","id":"b221"},{"grammar":"Preposition","difficulty":2,"prompt":"The plants look crowded.","sentence":"Move {the ferns} {away from} {the heater}.","extra":[],"alternatives":["Move {the heater} {away from} {the ferns}."],"analysis":"“Away from” sits between the two things being separated. You can move the ferns away from the heater, or the heater away from the ferns.","mistake":"Move away from the ferns the heater.","id":"b222"},{"grammar":"Causative","difficulty":2,"prompt":"The lights were wrong before the matinee.","sentence":"The director {had the crew} {reset} {the lights} {before the matinee}.","extra":[],"alternatives":[],"analysis":"“Had the crew reset” means she caused the crew to reset something. “The lights” is the object, and “before the matinee” is the time.","mistake":"The director had the crew the lights reset before the matinee.","id":"b223"},{"grammar":"Causative","difficulty":2,"prompt":"The poster had a spelling error.","sentence":"We {had the printer} {fix} {the spelling} {before the fair}.","extra":[],"alternatives":[],"analysis":"“Had the printer fix” is the causative. “The spelling” is what got fixed, and “before the fair” comes last.","mistake":"We had the printer the spelling fix before the fair.","id":"b224"},{"grammar":"Causative","difficulty":3,"prompt":"The recording was full of noise.","sentence":"She {had the engineer} {remove} {the background noise}.","extra":[],"alternatives":[],"analysis":"“Had the engineer remove” means she arranged for the engineer to do it. “The background noise” is the object.","mistake":"She had the engineer the background noise remove.","id":"b225"},{"grammar":"Causative","difficulty":2,"prompt":"My draft was too informal.","sentence":"I {had my roommate} {read} {the draft} {aloud}.","extra":[],"alternatives":[],"analysis":"“Had my roommate read” is the causative pattern. “The draft” is the object, and “aloud” tells how.","mistake":"I had my roommate the draft read aloud.","id":"b226"},{"grammar":"Causative","difficulty":3,"prompt":"The banner was crooked.","sentence":"They {got the staff} {to straighten} {the banner} {before the talk}.","extra":[],"alternatives":[],"analysis":"“Got the staff to straighten” uses “got” plus a person plus an infinitive. “The banner” is the object, and the time phrase comes last.","mistake":"They got the staff the banner to straighten before the talk.","id":"b227"},{"grammar":"Causative","difficulty":2,"prompt":"The caption was missing a date.","sentence":"The editor {made the intern} {add} {the date} {to the caption}.","extra":[],"alternatives":[],"analysis":"“Made the intern add” is a causative with a base verb. “The date” is the object, and “to the caption” says where it goes.","mistake":"The editor made the intern the date add to the caption.","id":"b228"},{"grammar":"Noun clause","difficulty":2,"prompt":"Why did the outdoor sensor fail?","sentence":"The problem is that {the outdoor sensor} {loses power} {after midnight}.","extra":[],"alternatives":[],"analysis":"“The problem is that” introduces a noun clause. Inside it, “the outdoor sensor” comes before “loses power”, and “after midnight” comes last.","mistake":"The problem is that loses power the outdoor sensor after midnight.","id":"b229"},{"grammar":"Noun clause","difficulty":2,"prompt":"What worried the conductor?","sentence":"Her worry was that {the horns} {would miss} {the new cue}.","extra":[],"alternatives":[],"analysis":"After “that”, the subject “the horns” comes before “would miss”. “The new cue” is the object.","mistake":"Her worry was that would miss the horns the new cue.","id":"b230"},{"grammar":"Noun clause","difficulty":3,"prompt":"Why was the trial delayed?","sentence":"The reason is that {the consent forms} {arrived} {a day late}.","extra":[],"alternatives":[],"analysis":"“The reason is that” is followed by statement order: “the consent forms arrived a day late”.","mistake":"The reason is that arrived the consent forms a day late.","id":"b231"},{"grammar":"Noun clause","difficulty":2,"prompt":"Can the robot run all night?","sentence":"The limit is that {the battery} {lasts} {only four hours}.","extra":[],"alternatives":[],"analysis":"After “that”, “the battery” is the subject of “lasts”. “Only four hours” completes the verb.","mistake":"The limit is that lasts the battery only four hours.","id":"b232"},{"grammar":"Noun clause","difficulty":3,"prompt":"Why did you rewrite the ending?","sentence":"The point is that {the old ending} {confused} {the test audience}.","extra":[],"alternatives":[],"analysis":"“The point is that” introduces the clause. “The old ending” comes before “confused”, and “the test audience” is the object.","mistake":"The point is that confused the old ending the test audience.","id":"b233"},{"grammar":"Noun clause","difficulty":2,"prompt":"Is the server reliable?","sentence":"The trouble is that {the server} {restarts} {without warning}.","extra":[],"alternatives":[],"analysis":"After “that”, the subject “the server” comes before “restarts”. “Without warning” ends the clause.","mistake":"The trouble is that restarts the server without warning.","id":"b234"},{"grammar":"Quantifier","difficulty":2,"prompt":"Were all the samples ready?","sentence":"{Each of the samples} {was labeled} {before} {it left the bench}.","extra":["were"],"alternatives":[],"analysis":"“Each of the samples” is singular, so the verb is “was labeled”. “Before it left the bench” comes after that.","mistake":"Each of the samples were labeled before it left the bench.","id":"b235"},{"grammar":"Quantifier","difficulty":2,"prompt":"Did every student present?","sentence":"{Every student} {in the seminar} {gave} {a five-minute talk}.","extra":[],"alternatives":["{Every student} {gave} {a five-minute talk} {in the seminar}."],"analysis":"“Every student” is the subject. “In the seminar” can sit right after the subject or at the end, after “a five-minute talk”.","mistake":"Every student gave in the seminar a five-minute talk.","id":"b236"},{"grammar":"Quantifier","difficulty":1,"prompt":"Is there enough buffer?","sentence":"{None of the buffer} {was left} {after the third trial}.","extra":["were"],"alternatives":[],"analysis":"“None of the buffer” takes a singular verb here: “was left”. “After the third trial” comes at the end.","mistake":"None of the buffer were left after the third trial.","id":"b237"},{"grammar":"Quantifier","difficulty":3,"prompt":"Who finished the optional problems?","sentence":"{Few of the students} {finished} {the optional problems} {on time}.","extra":[],"alternatives":[],"analysis":"“Few of the students” is the subject and comes first. “Finished the optional problems” is the verb and object, and “on time” comes last.","mistake":"Few of the students the optional problems finished on time.","id":"b238"},{"grammar":"Quantifier","difficulty":2,"prompt":"Can we share the headsets?","sentence":"{Both of the headsets} {are} {in the charging cart}.","extra":["is"],"alternatives":[],"analysis":"“Both of the headsets” is plural, so the verb is “are”. “In the charging cart” tells where they are.","mistake":"Both of the headsets is in the charging cart.","id":"b239"},{"grammar":"Quantifier","difficulty":2,"prompt":"Did the whole class sign?","sentence":"{All of the forms} {have been signed} {except} {one from the back row}.","extra":[],"alternatives":["{All of the forms} {except} {one from the back row} {have been signed}."],"analysis":"“All of the forms” is the subject of “have been signed”. “Except one from the back row” comes at the end.","mistake":"All of the forms except one from the back row have been signed.","id":"b240"},{"grammar":"Quantifier","difficulty":3,"prompt":"Were the reprints expensive?","sentence":"{Most of the reprints} {cost} {less} {than we expected}.","extra":[],"alternatives":[],"analysis":"“Most of the reprints” is the subject of “cost”. “Less than we expected” is the comparison and follows the verb.","mistake":"Most of the reprints less than we expected cost.","id":"b241"}]};
+  </script>
+  <script>
+(function () {
+  const B = window.TOEFL_BANK;
+  const L = window.TOEFL_LOGIC;
+  const PROGRESS_KEY = "toefl-bas-progress-v2";
+  const SESSION_KEY = "toefl-bas-session-v2";
+
+  const state = {
+    items: [],
+    byId: new Map(),
+    progress: L.emptyProgress(),
+    screen: "loading",
+    attempt: null,
+    result: null,
+    savedView: false,
+    modal: null,
+    armed: null,
+    announcedMinute: false,
+    loadError: "",
+  };
+
+  const drag = { on: false, id: null, pointer: null, x: 0, y: 0, moved: false, ghost: null };
+  let suppressClick = false;
+  let timerId = 0;
+  const app = document.getElementById("app");
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[ch]));
+  }
+
+  function readProgress() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+      if (!parsed || parsed.version !== 1 || !parsed.items || !Array.isArray(parsed.sessions)) return L.emptyProgress();
+      parsed.streak = parsed.streak || { current: 0, best: 0, lastDate: "" };
+      return parsed;
+    } catch (error) {
+      return L.emptyProgress();
+    }
+  }
+
+  function writeProgress(progress) {
+    state.progress = progress;
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (error) { /* storage may be blocked */ }
+  }
+
+  function itemById(id) { return state.byId.get(id); }
+  function currentItem() { return itemById(state.attempt.itemIds[state.attempt.index]); }
+
+  function mistakeCount() {
+    return state.items.filter((item) => {
+      const stat = state.progress.items[item.id];
+      return stat && stat.lastCorrect === false;
+    }).length;
+  }
+
+  function triedCount() {
+    return state.items.filter((item) => state.progress.items[item.id] && state.progress.items[item.id].attempts).length;
+  }
+
+  function chunkById(item, id) {
+    return item.chunks.find((chunk) => chunk.id === id) || null;
+  }
+
+  function capitalizes(item, slot) {
+    let seen = 0;
+    for (const part of item.parts) {
+      if (part === null) return seen === slot;
+      if (/[A-Za-z]/.test(part)) return false;
+      seen += 0;
+    }
+    return false;
+  }
+
+  function showText(text, cap) {
+    if (!text || !cap) return text || "";
+    return text.replace(/^([^A-Za-z]*)([a-z])/, (_, prefix, letter) => prefix + letter.toUpperCase());
+  }
+
+  function filledCount() {
+    return state.attempt.answers.filter((answer, index) => L.isFilled(itemById(state.attempt.itemIds[index]), answer)).length;
+  }
+
+  function persist() {
+    if (state.screen !== "exam" || !state.attempt) return;
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(state.attempt)); } catch (error) { /* ignore */ }
+  }
+
+  function clearSession() {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* ignore */ }
+  }
+
+  function validAttempt(attempt) {
+    if (!attempt || attempt.version !== 2 || !Array.isArray(attempt.itemIds)) return false;
+    return attempt.itemIds.every((id, index) => {
+      const item = itemById(id);
+      const answer = attempt.answers[index];
+      const bank = attempt.banks[index];
+      if (!item || !Array.isArray(answer) || answer.length !== L.blankCount(item)) return false;
+      if (!Array.isArray(bank)) return false;
+      const known = new Set(item.chunks.map((chunk) => chunk.id));
+      const used = answer.filter((chunkId) => chunkId != null);
+      return item.chunks.every((chunk) => bank.includes(chunk.id)) && used.every((chunkId) => known.has(chunkId));
+    });
+  }
+
+  function announce(message) {
+    const live = document.getElementById("live");
+    if (live) live.textContent = message;
+  }
+
+  function render(options) {
+    const keepScroll = options && options.keepScroll;
+    const y = window.scrollY;
+    document.body.classList.remove("dragging");
+    if (state.screen === "start") document.title = "Build a Sentence · TOEFL iBT Writing Practice";
+    if (state.screen === "exam") document.title = "Question " + (state.attempt.index + 1) + " of " + state.attempt.itemIds.length + " · Build a Sentence";
+    if (state.screen === "results") document.title = "Score " + state.result.score + " of " + state.result.total + " · Build a Sentence";
+    app.innerHTML = shell(bodyForScreen());
+    if (keepScroll) window.scrollTo(0, y);
+    else window.scrollTo(0, 0);
+  }
+
+  function shell(body) {
+    const exam = state.screen === "exam";
+    const left = exam ? L.remainingSeconds(state.attempt, Date.now()) : 0;
+    const timer = exam
+      ? '<div class="timer' + (left <= 60 ? " warn" : "") + '" data-timer role="timer" aria-label="Time remaining ' + L.formatTime(left) + '">' + L.formatTime(left) + "</div>"
+      : '<div class="timer idle">' + (state.screen === "results" ? "Done" : "Practice") + "</div>";
+    const sub = exam
+      ? '<div class="subbar"><p class="progress">Question ' + (state.attempt.index + 1) + " of " + state.attempt.itemIds.length + " <span>· " + filledCount() + ' answered</span></p><button type="button" class="linkish" data-action="directions">Directions</button></div>'
+      : "";
+    return '<header class="topbar"><div class="brand"><span class="section">Writing</span><span class="task">Build a Sentence</span></div>' + timer + "</header>" + sub + body + (state.modal ? modal() : "");
+  }
+
+  function bodyForScreen() {
+    if (state.screen === "loading") return '<main class="stage"><p class="loading">Loading the question bank…</p></main>';
+    if (state.screen === "error") {
+      return '<main class="stage"><article class="card"><h1>The question bank did not load</h1><p>' + esc(state.loadError) + '</p><p>Start a local server in this folder, then open the address it prints.</p><pre>python3 -m http.server 8765</pre></article></main>';
+    }
+    if (state.screen === "exam") return examBody();
+    if (state.screen === "results") return resultsBody();
+    return startBody();
+  }
+
+  function directionsHtml() {
+    const count = state.attempt ? state.attempt.itemIds.length : 20;
+    const mode = state.attempt && state.attempt.mode === "review" ? "mistake review" : "daily practice";
+    return "<p>You will see one sentence and then a reply with blanks. Move the words and phrases into the blanks so the reply is grammatical and fits the conversation.</p><p>Use each chunk once. On some questions, one extra chunk stays in the word bank. A question earns its point when every blank is filled in the right order.</p><p>This " + mode + " has " + count + " questions. The clock covers the whole session. You can move among the questions until you submit or the time ends.</p>";
+  }
+
+  function timingHtml() {
+    return "<p>A 20-question session is <b>12:00</b>. That is 36 seconds a question. ETS times the whole Writing section at about 23 minutes: 7 minutes for Write an Email and 10 minutes for Write for an Academic Discussion. The other 6 minutes are what this practice uses for 10 Build a Sentence questions. Twenty questions get double that time. A shorter review uses the same 36 seconds per question.</p><ul class=\"sources\"><li><a href=\"https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf\">TOEFL iBT Test Overview (ETS)</a></li><li><a href=\"https://www.ets.org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf\">TOEFL iBT Test Specifications 2026 (ETS)</a></li></ul>";
+  }
+
+  function startBody() {
+    const tried = triedCount();
+    const mistakes = mistakeCount();
+    const streak = state.progress.streak || { current: 0, best: 0 };
+    const rows = state.progress.sessions.length
+      ? "<ul class=\"history\">" + state.progress.sessions.map((entry, index) => {
+        const when = new Date(entry.finishedAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+        const label = entry.mode === "review" ? "Review" : "Daily";
+        const open = entry.outcomes && entry.outcomes.length ? ' data-action="open-saved" data-index="' + index + '"' : "";
+        return "<li><button type=\"button\" class=\"row\"" + open + "><span><b>" + label + "</b> · " + esc(when) + "</span><span><b>" + entry.score + "</b> / " + entry.total + "</span></button></li>";
+      }).join("") + "</ul>"
+      : "<p>No sessions yet. Scores stay on this device.</p>";
+    return '<main class="stage"><article class="card"><p class="kicker">TOEFL iBT · 2026 Writing</p><h1>Build a Sentence</h1><p class="lead">A daily 20-question session drawn from a bank of ' + state.items.length + " items. New items come first, with a mix of grammar points and difficulty.</p><div class=\"stats\"><div class=\"stat\"><b class=\"streak-num\">" + streak.current + '</b><span>day streak · best ' + (streak.best || 0) + "</span></div><div class=\"stat\"><b>" + tried + "</b><span>of " + state.items.length + " tried</span></div><div class=\"stat\"><b>" + mistakes + "</b><span>to review</span></div></div><div class=\"actions\"><button type=\"button\" class=\"btn primary large\" data-action=\"start-daily\">Start today's 20</button><button type=\"button\" class=\"btn ghost large\" data-action=\"start-review\"" + (mistakes ? "" : " disabled") + ">Review my mistakes" + (mistakes ? " (" + Math.min(20, mistakes) + ")" : "") + "</button></div></article><section class=\"card\" style=\"margin-top:14px\"><div class=\"panel prose\"><h2>Timing</h2>" + timingHtml() + "</div><div class=\"panel prose\"><h2>How a session is chosen</h2><p>Daily practice prefers items you have not seen. It spreads grammar points and mixes easier and harder questions. Review my mistakes brings back questions you missed most recently. A later correct answer removes a question from that list.</p></div></section><section class=\"card\" style=\"margin-top:14px\"><h2>History</h2>" + rows + (state.progress.sessions.length ? '<div class="actions"><button type="button" class="btn quiet" data-action="clear-history">Clear history on this device</button></div>' : "") + "</section></main>";
+  }
+
+  function examBody() {
+    const item = currentItem();
+    const answers = state.attempt.answers[state.attempt.index];
+    const placed = new Set(answers.filter(Boolean));
+    let slot = 0;
+    const sentence = item.parts.map((part) => {
+      if (part !== null) return '<span class="fixed">' + esc(part) + "</span>";
+      const current = slot;
+      const id = answers[current];
+      slot += 1;
+      const chunk = id ? chunkById(item, id) : null;
+      const label = chunk ? showText(chunk.text, capitalizes(item, current)) : "";
+      const classes = ["blank", chunk ? "filled" : "", state.armed === current ? "armed" : ""].filter(Boolean).join(" ");
+      const name = chunk
+        ? "Blank " + (current + 1) + ", " + label + ". Activate to remove it."
+        : "Blank " + (current + 1) + ", empty.";
+      return '<button type="button" class="' + classes + '" data-action="blank" data-slot="' + current + '" data-chunk="' + esc(id || "") + '" aria-label="' + esc(name) + '">' + esc(label) + "</button>";
+    }).join("");
+    const bank = state.attempt.banks[state.attempt.index].filter((id) => !placed.has(id));
+    const chips = bank.length
+      ? bank.map((id) => '<button type="button" class="chip" data-action="chunk" data-chunk="' + esc(id) + '">' + esc(chunkById(item, id).text) + "</button>").join("")
+      : '<p class="empty-note">Every chunk is in the sentence.</p>';
+    const last = state.attempt.index === state.attempt.itemIds.length - 1;
+    return '<main class="stage"><article class="card"><h1 class="task-title">Make an appropriate sentence.</h1><div class="exchange"><div class="turn"><span class="who" aria-hidden="true">A</span><p class="prompt-line">' + esc(item.prompt) + '</p></div><div class="turn reply"><span class="who" aria-hidden="true">B</span><div class="sentence" role="group" aria-label="Speaker B reply">' + sentence + '</div></div></div><p class="bank-label">Word bank</p><div class="bank">' + chips + '</div><p class="hint">Tap a chunk to fill the next blank, or tap an empty blank first to choose its place. You can also drag. Tap a filled blank to remove it.</p></article></main><div class="toolbar"><button type="button" class="btn ghost push" data-action="clear">Clear</button><button type="button" class="btn ghost" data-action="review">Review</button><button type="button" class="btn ghost" data-action="back"' + (state.attempt.index === 0 ? " disabled" : "") + ">Back</button><button type=\"button\" class=\"btn primary\" data-action=\"next\">" + (last ? "Submit" : "Next") + "</button></div>";
+  }
+
+  function resultsBody() {
+    const result = state.result;
+    const banner = result.timedOut
+      ? '<p class="banner">Time ran out, so the session was submitted. Empty blanks were scored as incorrect.</p>'
+      : state.savedView
+        ? '<p class="banner">Saved ' + (result.mode === "review" ? "review" : "daily") + " session.</p>"
+        : "";
+    const cards = result.results.map((item, index) => {
+      const notes = [];
+      if (!item.correct && item.incomplete) notes.push(item.empties === 1 ? "1 blank was left empty." : item.empties + " blanks were left empty.");
+      if (!item.correct && item.extras.length) notes.push("This answer uses " + item.extras.map((extra) => "“" + extra + "”").join(" and ") + ", which does not belong in the sentence.");
+      if (!item.correct && item.sameChunks) notes.push("These are the right chunks, but the order is different.");
+      if (item.correct && item.yours !== item.correctSentence) notes.push("This order is also correct.");
+      const alternate = item.alternates.length ? '<p class="note">Also correct: ' + item.alternates.map(esc).join(" · ") + "</p>" : "";
+      return '<article class="result ' + (item.correct ? "correct" : "wrong") + '"><div class="result-head"><h2>Question ' + (index + 1) + '</h2><span class="badge ' + (item.correct ? "ok" : "no") + '">' + (item.correct ? "Correct" : "Incorrect") + '</span></div><p class="tag">' + esc(item.grammar) + '</p><p class="said"><b>A.</b> ' + esc(item.prompt) + '</p><p class="answer-line"><b>Your sentence.</b> ' + esc(item.yours) + '</p><p class="answer-line"><b>Correct sentence.</b> ' + esc(item.correctSentence) + "</p>" + notes.map((note) => '<p class="note">' + esc(note) + "</p>").join("") + alternate + "<h3>Why this order is right</h3><p>" + esc(item.analysis) + "</p><h3>A typical mistake</h3><p class=\"mistake\">" + esc(item.mistake) + "</p></article>";
+    }).join("");
+    return '<main class="stage" style="padding-bottom:96px"><article class="card score-wrap"><p class="kicker">' + (result.mode === "review" ? "Mistake review" : "Daily practice") + '</p><p class="score">' + result.score + " <small>/ " + result.total + '</small></p><p class="score-note">Time used ' + L.formatTime(result.secondsUsed) + " of " + L.formatTime(result.secondsAllowed) + ". Each question is 1 point, and the point is given only when the whole sentence is correct.</p></article>" + (banner ? '<div class="stage" style="padding-top:14px;padding-bottom:0">' + banner + "</div>" : "") + '<div class="stage" style="padding-top:0">' + cards + '</div></main><div class="toolbar noprint"><button type="button" class="btn ghost push" data-action="print">Print review</button><button type="button" class="btn ghost" data-action="home">Back to start</button><button type="button" class="btn primary" data-action="start-daily">Practice again</button></div>';
+  }
+
+  function modal() {
+    let inner = "";
+    if (state.modal === "directions") {
+      inner = "<h2>Directions</h2>" + directionsHtml() + "<p>The clock keeps running while this box is open.</p>";
+    } else if (state.modal === "review") {
+      const cells = state.attempt.itemIds.map((id, index) => {
+        const filled = L.isFilled(itemById(id), state.attempt.answers[index]);
+        const current = index === state.attempt.index;
+        return '<button type="button" class="qcell' + (filled ? " filled" : "") + (current ? " current" : "") + '" data-action="jump" data-index="' + index + '">' + (index + 1) + "</button>";
+      }).join("");
+      const open = state.attempt.answers.filter((answer, index) => !L.isFilled(itemById(state.attempt.itemIds[index]), answer)).length;
+      inner = "<h2>Review</h2><p>" + (open ? open + (open === 1 ? " question still has an empty blank." : " questions still have empty blanks.") : "Every question has a chunk in each blank.") + '</p><div class="qgrid">' + cells + '</div><p class="legend"><span><i class="swatch on"></i>Filled</span><span><i class="swatch"></i>Not filled</span></p><div class="actions"><button type="button" class="btn ghost" data-action="close">Return</button><button type="button" class="btn ghost" data-action="abandon">Start over</button><button type="button" class="btn primary" data-action="ask-submit">Submit section</button></div>';
+    } else if (state.modal === "submit") {
+      const open = state.attempt.answers.filter((answer, index) => !L.isFilled(itemById(state.attempt.itemIds[index]), answer)).length;
+      const left = L.formatTime(L.remainingSeconds(state.attempt, Date.now()));
+      inner = "<h2>Submit this session?</h2><p>" + (open ? open + (open === 1 ? " question still has an empty blank. " : " questions still have empty blanks. ") : "Every question has a chunk in each blank. ") + "Time left: " + left + ".</p>";
+    } else if (state.modal === "abandon") {
+      inner = "<h2>Start over?</h2><p>This leaves the session without saving a score.</p>";
+    } else if (state.modal === "clear-history") {
+      inner = "<h2>Clear history?</h2><p>This removes saved scores, the streak, and which items you have seen on this device.</p>";
+    }
+    if (state.modal !== "review" && state.modal !== "directions") {
+      const yes = state.modal === "submit" ? "confirm-submit" : state.modal === "abandon" ? "confirm-abandon" : "confirm-clear-history";
+      const label = state.modal === "submit" ? "Submit" : state.modal === "abandon" ? "Start over" : "Clear history";
+      inner += '<div class="actions"><button type="button" class="btn ghost" data-action="close">Keep working</button><button type="button" class="btn primary" data-action="' + yes + '">' + label + "</button></div>";
+    }
+    if (state.modal === "directions") inner += '<div class="actions"><button type="button" class="btn primary" data-action="close">Close</button></div>';
+    return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">' + inner + "</div></div>";
+  }
+
+  function begin(mode) {
+    const stats = state.progress.items;
+    const chosen = mode === "review"
+      ? L.selectReview(state.items, stats, 20, Math.random)
+      : L.selectSession(state.items, stats, 20, Math.random);
+    if (!chosen.length) return;
+    state.attempt = L.createAttempt(chosen, Date.now(), Math.random, mode);
+    state.result = null;
+    state.savedView = false;
+    state.modal = null;
+    state.armed = null;
+    state.announcedMinute = false;
+    state.screen = "exam";
+    persist();
+    ensureTimer();
+    render();
+  }
+
+  function finish() {
+    if (state.screen !== "exam" || !state.attempt) return;
+    const result = L.grade(state.items, state.attempt, Date.now());
+    const outcomes = result.results.map((item, index) => ({
+      id: item.id,
+      correct: item.correct,
+      answer: state.attempt.answers[index],
+    }));
+    writeProgress(L.recordSession(state.progress, {
+      finishedAt: result.finishedAt,
+      mode: state.attempt.mode,
+      score: result.score,
+      total: result.total,
+      secondsUsed: result.secondsUsed,
+      secondsAllowed: result.secondsAllowed,
+      timedOut: result.timedOut,
+      outcomes,
+    }));
+    clearSession();
+    state.result = result;
+    state.savedView = false;
+    state.attempt = null;
+    state.modal = null;
+    state.screen = "results";
+    if (timerId) { clearInterval(timerId); timerId = 0; }
+    render();
+  }
+
+  function openSaved(index) {
+    const entry = state.progress.sessions[index];
+    if (!entry || !entry.outcomes || !entry.outcomes.length) return;
+    const started = Date.parse(entry.finishedAt) - entry.secondsUsed * 1000;
+    const fake = {
+      mode: entry.mode,
+      startedAt: started,
+      deadline: started + entry.secondsAllowed * 1000,
+      itemIds: entry.outcomes.map((outcome) => outcome.id),
+      answers: entry.outcomes.map((outcome) => outcome.answer || []),
+    };
+    state.result = L.grade(state.items, fake, Date.parse(entry.finishedAt));
+    state.result.timedOut = !!entry.timedOut;
+    state.result.secondsUsed = entry.secondsUsed;
+    state.savedView = true;
+    state.screen = "results";
+    state.modal = null;
+    render();
+  }
+
+  function ensureTimer() {
+    if (timerId) return;
+    timerId = setInterval(onTick, 250);
+  }
+
+  function onTick() {
+    if (state.screen !== "exam" || !state.attempt) return;
+    const left = L.remainingSeconds(state.attempt, Date.now());
+    const el = document.querySelector("[data-timer]");
+    if (el) {
+      el.textContent = L.formatTime(left);
+      el.classList.toggle("warn", left <= 60);
+    }
+    if (!state.announcedMinute && left <= 60 && left > 0) {
+      state.announcedMinute = true;
+      announce("One minute left.");
+    }
+    if (left <= 0) {
+      announce("Time is up.");
+      finish();
+    }
+  }
+
+  function placeCurrent(chunkId, slot) {
+    const index = state.attempt.index;
+    state.attempt.answers[index] = L.placeChunk(state.attempt.answers[index], chunkId, slot);
+    state.armed = null;
+    persist();
+    render({ keepScroll: true });
+  }
+
+  function handle(action, button) {
+    if (action === "start-daily") return begin("daily");
+    if (action === "start-review") return begin("review");
+    if (action === "home") {
+      state.screen = "start";
+      state.result = null;
+      state.modal = null;
+      render();
+      return;
+    }
+    if (action === "open-saved") return openSaved(Number(button.dataset.index));
+    if (action === "print") return window.print();
+    if (action === "clear-history") { state.modal = "clear-history"; render({ keepScroll: true }); return; }
+    if (action === "confirm-clear-history") {
+      writeProgress(L.emptyProgress());
+      state.modal = null;
+      state.screen = "start";
+      render();
+      return;
+    }
+    if (action === "close") { state.modal = null; render({ keepScroll: true }); return; }
+    if (state.screen !== "exam") return;
+    if (action === "directions") { state.modal = "directions"; render({ keepScroll: true }); return; }
+    if (action === "review") { state.modal = "review"; render({ keepScroll: true }); return; }
+    if (action === "jump") {
+      state.attempt.index = Number(button.dataset.index);
+      state.armed = null;
+      state.modal = null;
+      persist();
+      render();
+      return;
+    }
+    if (action === "back" && state.attempt.index > 0) {
+      state.attempt.index -= 1;
+      state.armed = null;
+      persist();
+      render();
+      return;
+    }
+    if (action === "next") {
+      if (state.attempt.index < state.attempt.itemIds.length - 1) {
+        state.attempt.index += 1;
+        state.armed = null;
+        persist();
+        render();
+      } else {
+        state.modal = "submit";
+        render({ keepScroll: true });
+      }
+      return;
+    }
+    if (action === "ask-submit") { state.modal = "submit"; render({ keepScroll: true }); return; }
+    if (action === "confirm-submit") return finish();
+    if (action === "abandon") { state.modal = "abandon"; render({ keepScroll: true }); return; }
+    if (action === "confirm-abandon") {
+      clearSession();
+      if (timerId) { clearInterval(timerId); timerId = 0; }
+      state.attempt = null;
+      state.modal = null;
+      state.screen = "start";
+      render();
+      return;
+    }
+    if (action === "clear") {
+      state.attempt.answers[state.attempt.index] = Array(L.blankCount(currentItem())).fill(null);
+      state.armed = null;
+      persist();
+      render({ keepScroll: true });
+      return;
+    }
+    if (action === "blank") {
+      const slot = Number(button.dataset.slot);
+      const answers = state.attempt.answers[state.attempt.index];
+      if (answers[slot]) {
+        const next = answers.slice();
+        next[slot] = null;
+        state.attempt.answers[state.attempt.index] = next;
+        state.armed = null;
+        persist();
+        render({ keepScroll: true });
+      } else {
+        state.armed = state.armed === slot ? null : slot;
+        render({ keepScroll: true });
+      }
+      return;
+    }
+    if (action === "chunk") {
+      const answers = state.attempt.answers[state.attempt.index];
+      let slot = state.armed;
+      if (slot == null || answers[slot] != null) slot = answers.findIndex((id) => id == null);
+      if (slot === -1 || slot == null) return;
+      placeCurrent(button.dataset.chunk, slot);
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    if (suppressClick) { suppressClick = false; return; }
+    if (event.target.classList && event.target.classList.contains("modal-back")) {
+      state.modal = null;
+      render({ keepScroll: true });
+      return;
+    }
+    const button = event.target.closest("[data-action]");
+    if (!button || !app.contains(button)) return;
+    handle(button.dataset.action, button);
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (state.screen !== "exam" || event.button !== 0) return;
+    const handleNode = event.target.closest("[data-chunk]");
+    if (!handleNode || !handleNode.dataset.chunk || !app.contains(handleNode)) return;
+    drag.on = true;
+    drag.id = handleNode.dataset.chunk;
+    drag.pointer = event.pointerId;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    drag.moved = false;
+  });
+
+  document.addEventListener("pointermove", (event) => {
+    if (!drag.on || event.pointerId !== drag.pointer) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && dx * dx + dy * dy < 64) return;
+    drag.moved = true;
+    document.body.classList.add("dragging");
+    if (!drag.ghost) {
+      const chunk = chunkById(currentItem(), drag.id);
+      drag.ghost = document.createElement("div");
+      drag.ghost.className = "drag-ghost";
+      drag.ghost.textContent = chunk ? chunk.text : "";
+      document.body.appendChild(drag.ghost);
+    }
+    drag.ghost.style.left = event.clientX + "px";
+    drag.ghost.style.top = event.clientY + "px";
+    document.querySelectorAll(".drop-ready").forEach((node) => node.classList.remove("drop-ready"));
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    const blank = under && under.closest("[data-slot]");
+    if (blank) blank.classList.add("drop-ready");
+  });
+
+  document.addEventListener("pointerup", (event) => {
+    if (!drag.on || event.pointerId !== drag.pointer) return;
+    const moved = drag.moved;
+    const chunkId = drag.id;
+    const x = event.clientX;
+    const y = event.clientY;
+    if (drag.ghost) drag.ghost.remove();
+    drag.ghost = null;
+    drag.on = false;
+    document.body.classList.remove("dragging");
+    document.querySelectorAll(".drop-ready").forEach((node) => node.classList.remove("drop-ready"));
+    if (!moved) return;
+    suppressClick = true;
+    const under = document.elementFromPoint(x, y);
+    const blank = under && under.closest("[data-slot]");
+    if (blank && state.screen === "exam") placeCurrent(chunkId, Number(blank.dataset.slot));
+  });
+  document.addEventListener("pointercancel", (event) => {
+    if (!drag.on) return;
+    drag.on = false;
+    if (drag.ghost) drag.ghost.remove();
+    drag.ghost = null;
+  });
+  document.addEventListener("visibilitychange", onTick);
+
+  function showError(message) {
+    state.screen = "error";
+    state.loadError = message;
+    render();
+  }
+
+  function boot(data) {
+    state.items = B.compileBank(data);
+    state.byId = new Map(state.items.map((item) => [item.id, item]));
+    state.progress = readProgress();
+    state.screen = "start";
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      if (validAttempt(saved)) {
+        state.attempt = saved;
+        state.screen = "exam";
+        if (Date.now() >= saved.deadline) finish();
+        else ensureTimer();
+      }
+    } catch (error) {
+      clearSession();
+    }
+    render();
+  }
+
+  if (window.TOEFL_BANK_DATA) {
+    boot(window.TOEFL_BANK_DATA);
+  } else {
+    fetch("bank.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not read bank.json (" + response.status + ").");
+        return response.json();
+      })
+      .then(boot)
+      .catch((error) => showError(error.message || "Could not read bank.json."));
+  }
+})();
+
+  </script>
+</body>
+</html>
